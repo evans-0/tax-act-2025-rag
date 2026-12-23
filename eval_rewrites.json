@@ -54,11 +54,6 @@
   "indexation of cost of acquisition for land held for more than 24 months",
   "tax rate on long-term capital gains from land"
  ],
- "What is the penalty for not filing a return?": [
-  "penalty for failure to file return of income",
-  "late filing fee for return of income",
-  "conditions and procedure for levy of penalty for non-filing"
- ],
  "What are the tax rates for individuals?": [
   "tax rates for individuals",
   "slab rates for income of individuals",
@@ -198,5 +193,15 @@
   "search and seizure of premises",
   "powers of income-tax officer to search",
   "procedure for search of residential premises"
+ ],
+ "What is the penalty for not filing a return?": [
+  "fee for default in furnishing return of income",
+  "interest for default in furnishing return of income",
+  "return not furnished within the time allowed, may be furnished within nine months"
+ ],
+ "What happens if I file my return late?": [
+  "fee for default in furnishing return of income",
+  "interest for default in furnishing return of income",
+  "return not furnished within the time allowed, may be furnished within nine months"
  ]
 }

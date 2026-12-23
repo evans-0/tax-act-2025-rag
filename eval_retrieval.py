@@ -26,6 +26,7 @@ CASES = [  # question, sections that answer it (any one counts)
     ("how is capital gains taxed?", "67 72 196 197"),
     ("Say I earn 50L selling a land I bought about 10 years back for 35L, how much tax would I have to pay?", "197"),
     ("What is the penalty for not filing a return?", "423 428 479"),
+    ("What happens if I file my return late?", "428"),
     ("What are the tax rates for individuals?", "202"),
     ("income tax slab rates new regime", "202"),
     ("What does section 393 cover?", "393"),

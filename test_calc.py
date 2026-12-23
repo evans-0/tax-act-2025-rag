@@ -61,6 +61,23 @@ E = "taxed at 12.5% if held twenty-four months. exceeds ₹ 5000000. section 197
 assert rag.unsupported("12.5% after 24 months over ₹50 lakh (Section 197)", E, "how taxed?") == []
 assert rag.unsupported("20% after 12 months, limit ₹2.5 lakh, section 112", E, "how taxed?") == ["20%", "12 month", "section 112", "₹250000"]
 assert rag.unsupported("> 5\u202f,000,000 | > 15\u202f,000,000", E, "surcharge?") == ["₹15000000"]
+W = "exceeds ten lakh rupees but does not exceed\nfifty lakh rupees; twenty-five crore; one hundred crore; ten thousand; hundred days"
+assert rag.word_amounts(W) == {1000000, 5000000, 250000000, 1000000000, 10000}
+assert rag.unsupported("over \u20b910 lakh, up to \u20b950\u00a0lakh, not \u20b930 lakh", W, "late?") == ["\u20b93000000"]
+
+# <br> tags, whole or split between streamed pieces, never reach the page; other text is untouched
+for pieces in (["| jail<br>\u2013 Fine | x |"], ["| jail<", "b", "r>", "\u2013", " Fine | x |"], ["| jail", " <br/>", "Fine | x |"]):
+    assert "".join(rag._checked(iter(pieces), "", "q")) == "| jail; Fine | x |", pieces
+assert "".join(rag._checked(iter(["one<br>two, a <", " b, x <"]), "", "q")) == "one\ntwo, a < b, x <"
+
+# late returns always search for the fee; other late things don't
+for q in ("What happens if I file my return late?", "I missed the ITR deadline", "What is the penalty for not filing a return?",
+          "I forgot to file my tax return", "can I file my taxes after the due date", "didn't file ITR last year"):
+    assert rag.rewrite_queries(q) == rag.LATE_RETURN_QUERIES, q
+for q in ("Is there interest on my delayed refund?", "late TDS return fee", "How do I file a return?", "What if I pay advance tax late?",
+          "return on my late father's shares"):
+    late = rag.LATE_RE.search(q) and rag.RETURN_RE.search(q) and not rag.OTHER_LATE_RE.search(q)
+    assert not late, q
 assert rag.salary_answer("My salary is 1.5 lakh per month, how much tax?").startswith("**Tax on a salary of ₹18,00,000: ₹1,50,800**")
 assert rag.salary_answer("My salary is 18 lakh and rent is 2 lakh, how much tax?") is None
 

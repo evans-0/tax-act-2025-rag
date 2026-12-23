@@ -1,0 +1,25 @@
+# Look of the app. Visitors get light or dark to match their device.
+[theme]
+font = "'DM Sans':https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+headingFont = "'DM Serif Display':https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap"
+headingFontWeights = [400, 400, 400, 400, 400, 400]
+baseRadius = "0.6rem"
+
+[theme.light]
+primaryColor = "#1f7a55"
+backgroundColor = "#fbfbf8"
+secondaryBackgroundColor = "#f0f2ec"
+textColor = "#1c2420"
+borderColor = "#d9ded5"
+linkColor = "#1f7a55"
+
+[theme.dark]
+primaryColor = "#5fbf92"
+backgroundColor = "#0f1412"
+secondaryBackgroundColor = "#18201c"
+textColor = "#e8ece9"
+borderColor = "#2b3631"
+linkColor = "#7fd0a9"
+
+[browser]
+gatherUsageStats = false

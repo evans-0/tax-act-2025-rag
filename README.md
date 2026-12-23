@@ -1,5 +1,7 @@
 # Income Tax Act 2025 Assistant
 
+**[Try it live: tax-act-2025.streamlit.app](https://tax-act-2025.streamlit.app)** (if it is asleep, wake it and give it a minute)
+
 India replaced its 1961 income tax law on **1 April 2026**. Section numbers people had used for decades, like 80C, no longer
 exist. This chatbot explains the new **Income-tax Act, 2025** in plain language, cites the sections it used and shows their text.
 
@@ -10,13 +12,13 @@ Try: *What replaced section 80C?* · *My salary is 18 lakh, how much tax do I pa
 
 ## Results
 
-40 test questions, each with the section(s) that answer it, written from the Act's headings. A question passes if a right section
+41 test questions, each with the section(s) that answer it, written from the Act's headings. A question passes if a right section
 is among those sent to the model.
 
 | Search version | Right section found |
 |---|---|
-| Embeddings + BM25 keyword search | 28 / 40 |
-| Cleaned text, larger embedding model, section titles, question rephrased by an LLM, one slot per rephrasing | **39 / 40** |
+| Embeddings + BM25 keyword search (before the late-return question was added) | 28 / 40 |
+| Cleaned text, larger embedding model, section titles, question rephrased by an LLM, one slot per rephrasing | **40 / 41** |
 | Follow-up messages ("and for health insurance?"): 5 conversations, 2 runs each | 10 / 10 |
 
 The search was tuned on these same questions, so expect somewhat less on new ones. This measures **search**, not whether the
@@ -33,6 +35,10 @@ written answer is right; answers were only checked by hand on a small number of 
    rural farmland isn't a "capital asset" at all.
 5. **The LLM couldn't be trusted with sums.** On one land sale it gave a different answer almost every run. Common sums are now done in
    code, and the LLM only reads the facts from the message. Missing facts are asked for, not assumed.
+
+6. **"No penalty" was wrong.** Testing the live app, "What happens if I file my return late?" missed the section 428 fee, because no
+   rephrasing asked about a fee. Late-return questions now always search for the fee, the interest and the late-filing window, and the
+   model is told that silence in the sources is not an exemption.
 
 ## How it works
 

@@ -77,7 +77,8 @@ CHECKLIST = """Before you reply, check:
 4. Is every rate, limit, holding period and exemption amount in your answer written in the excerpts above, for
    exactly that kind of asset or person? Remove any that isn't and say "the sections I found don't state this".
    A rate given for listed shares is not the rate for other assets.
-5. Keep it under 250 words, plain text or short bullets, and finish with the bottom line."""
+   Never say there is no fee, penalty, interest or tax unless an excerpt says so: silence is not an exemption.
+5. Keep it under 250 words, plain text or short bullets, no HTML tags, and finish with the bottom line."""
 
 log = logging.getLogger("rag")
 
@@ -258,12 +259,23 @@ def _small_model(system: str, user: str, max_tokens: int) -> str:
     return ""
 
 
+LATE_RE = re.compile(r"\b(?:late|belated|delay(?:ed)?|overdue)\b|\bmiss(?:ed|ing)? (?:the |my )?(?:\w+ )?(?:deadline|due date|last date)"
+                     r"|\bafter the (?:deadline|due date|last date)|(?:\bnot|n't|\bnever|\bforg[eo]t(?:ting)? to|\bfail(?:ed|ing)? to) "
+                     r"(?:fil|furnish|submit)", re.IGNORECASE)
+RETURN_RE = re.compile(r"\b(?:tax returns?|income returns?|returns?(?! on (?:my|the|an?|shares?|invest))|itr|fil(?:e|ed|ing)(?: my| the)? tax(?:es)?)\b", re.IGNORECASE)
+OTHER_LATE_RE = re.compile(r"refund|\btds\b|\btcs\b|audit|appeal|advance tax", re.IGNORECASE)
+LATE_RETURN_QUERIES = ["fee for default in furnishing return of income", "interest for default in furnishing return of income",
+                       "return not furnished within the time allowed, may be furnished within nine months"]
+
+
 def rewrite_queries(question: str, history: list[dict] | None = None) -> list[str]:
     """Ask a small, fast model to rephrase the question in the Act's vocabulary. Plain-language
     questions ("I sold land I bought 10 years ago") rarely share words with the legal text.
     Any failure (rate limit, network) just means searching with the original question alone."""
     if not config.QUERY_REWRITE:
         return []
+    if LATE_RE.search(question) and RETURN_RE.search(question) and not OTHER_LATE_RE.search(question):
+        return LATE_RETURN_QUERIES  # the model's rewrites forgot the fee, and the answer then said "no penalty"
     convo = "".join(f"{t['role']}: {t['content'][:400]}\n" for t in (history or [])[-2:])
     try:
         text = _small_model(REWRITE_PROMPT, f"{convo}Question: {question}", 400)
@@ -458,6 +470,21 @@ NUMBER_WORDS = {w: str(n) for n, w in enumerate(
 NUMBER_WORDS |= {"eighteen": "18", "twenty": "20", "twenty-four": "24", "thirty": "30", "thirty-six": "36"}
 
 
+_UNITS = "one two three four five six seven eight nine".split()
+_TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+WORD_VALUES = {w: n for n, w in enumerate(_UNITS + "ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(), 1)}
+WORD_VALUES |= {t: 10 * n for n, t in enumerate(_TENS, 2)}
+WORD_VALUES |= {f"{t}-{u}": 10 * n + m for n, t in enumerate(_TENS, 2) for m, u in enumerate(_UNITS, 1)}
+WORD_AMOUNT_RE = re.compile(r"\b(?:(" + "|".join(sorted(WORD_VALUES, key=len, reverse=True)) +
+                            r")\s+)?(hundred\s+)?(thousand|lakh|crore)\b", re.IGNORECASE)
+
+
+def word_amounts(text: str) -> set[int]:
+    """Amounts the Act writes in words: "exceeds fifty lakh rupees" -> 5000000."""
+    return {round(WORD_VALUES.get((n or "one").lower(), 1) * (100 if h else 1) * UNITS[u[0].lower()])
+            for n, h, u in WORD_AMOUNT_RE.findall(text) if n or h}
+
+
 def _facts(text: str) -> dict[str, set[str]]:
     t = re.sub(r"[\u202f\u00a0\u2009]", " ", text).replace("\u2011", "-").lower()
     t = re.sub(r"\b(" + "|".join(sorted(NUMBER_WORDS, key=len, reverse=True)) + r")\b(?=[ -](?:per cent|months?|years?|days?))",
@@ -479,7 +506,7 @@ def unsupported(text: str, evidence: str, asked: str) -> list[str]:
     for kind, found in said.items():
         if kind == "amount" and re.search(r"\d", asked):
             continue
-        plain = {str(a) for a in amounts(evidence)} if kind == "amount" else set()
+        plain = {str(a) for a in amounts(evidence) | word_amounts(evidence)} if kind == "amount" else set()
         if kind == "amount":  # "400,001 - 800,000" restates a limit of 400,000
             plain |= {str(int(a) + 1) for a in plain | ok[kind] if a.isdigit()}
         missing = found - ok[kind] - own[kind] - plain - {"0%"}
@@ -488,20 +515,26 @@ def unsupported(text: str, evidence: str, asked: str) -> list[str]:
     return out
 
 
+BR_RE = re.compile(r"\s*<br\s*/?>\s*(?:[-\u2013\u2022]\s+|[-\u2013\u2022](?=[A-Z]))?", re.IGNORECASE)
+HOLD_RE = re.compile(r"(?:\\|\s*<(?:b(?:r\s*/?)?)?|\s*<br\s*/?>\s*[-\u2013\u2022]?\s*)$", re.IGNORECASE)
+
+
 def _checked(stream: Iterator[str], evidence: str, asked: str) -> Iterator[str]:
-    """Pass the answer through, turning LaTeX markers into ones Streamlit renders, then append a warning for
-    any figure that isn't in the sources."""
+    """Pass the answer through, turning LaTeX markers and <br> tags into text Streamlit renders, then append a
+    warning for any figure that isn't in the sources."""
     text, held = "", ""
     for part in stream:
         part = held + part
-        held = "\\" if part.endswith("\\") else ""
-        part = part[:-1] if held else part
-        for a, b in (("\\[", "$$"), ("\\]", "$$"), ("\\(", "$"), ("\\)", "$")):
+        cut = HOLD_RE.search(part)  # a marker may be split between two pieces: wait for the rest
+        held = cut[0] if cut else ""
+        part = part[:-len(held)] if held else part
+        part = BR_RE.sub("; " if (text + part).rsplit("\n", 1)[-1].lstrip().startswith("|") else "\n", part)
+        for a, b in (("\\[", "$$"), ("\\]", "$$"), ("\\(", "$"), ("\\)", "$"), ("\u202f", "\u00a0")):
             part = part.replace(a, b)
         text += part
         yield part
     if held:
-        yield held
+        yield BR_RE.sub("", held)
     bad = unsupported(text, evidence, asked)
     if bad:
         log.warning("unsupported figures: %s", bad)
