@@ -40,6 +40,10 @@ written answer is right; answers were only checked by hand on a small number of 
    rephrasing asked about a fee. Late-return questions now always search for the fee, the interest and the late-filing window, and the
    model is told that silence in the sources is not an exemption.
 
+7. **Deductions left out the default regime.** "Can I deduct my education loan interest?" was answered yes, without saying the new
+   regime (the default) doesn't allow it. That rule sits in another section, so it is now always sent along with these deductions, and
+   code adds the line if the model leaves it out.
+
 ## How it works
 
 | Step | File | What happens |

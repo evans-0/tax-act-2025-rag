@@ -70,6 +70,38 @@ for pieces in (["| jail<br>\u2013 Fine | x |"], ["| jail<", "b", "r>", "\u2013",
     assert "".join(rag._checked(iter(pieces), "", "q")) == "| jail; Fine | x |", pieces
 assert "".join(rag._checked(iter(["one<br>two, a <", " b, x <"]), "", "q")) == "one\ntwo, a < b, x <"
 
+assert rag.unsupported("see Sections 202(4), 130, 131, 221", "section 202 section 130", "loan?") == []        # a list, not an amount
+assert rag.unsupported("up to 1,50,000 or 2,000,000", "limit \u20b9150000", "loan?") == ["\u20b92000000"]
+assert rag.unsupported("the seven-year rule, 5 years, 9 years", "seven tax years; five successive tax\nyears", "loan?") == ["9 year"]
+
+# deductions the default regime takes away: the constants match the Act, and the answer always says so
+flat = text["202"]
+for x in ("without any exemption or deduction under", "Schedule III (Table: Sl. No. 5 or 6 or 7 or 8 or 11 or 17)",
+          "(v) section 22(1)(b), in respect of properties referred to in section 21(6)",
+          "Chapter VIII other than the provisions of section 124(1) and 124(2), or 125(2) or 146", "(ii) any loss under the head \u201cIncome from house property\u201d with any other head"):
+    assert x in flat, x
+chapter = {c["section"]: "| Chapter VIII " in c["header"] for c in rag.load_index()[1]}
+assert all(chapter[s] for s in rag.REGIME_NOTES if s != "22")
+
+
+def hit(section, title="x"):
+    return {"section": section, "title": title, "header": f"{config.ACT_NAME} | Section {section}: {title}"}
+
+
+loan = rag.regime_notes("education loan?", [hit("129")])
+assert "not allowed under the new tax regime" in loan["129"]
+assert rag.regime_notes("slabs?", [hit("202"), hit("156"), hit("19"), hit("123")]) == {}   # weak match: no note
+assert "Sl. No. 11" in rag.regime_notes("Is my HRA exempt?", [hit("11")])[""]
+said = lambda text, notes=loan: "".join(rag._checked(iter([text]), "Section 129", "q", notes))
+assert "**New tax regime:**" in said("You can deduct it (Section 129(1)).")
+assert "**New tax regime:**" not in said("Not in the new regime, which is the default (Section 129).")  # already said
+assert "**New tax regime:**" in said("Not if you opted for the new regime (Section 129).")               # said misleadingly
+assert list(rag.regime_notes("Can I claim home loan interest on my flat?", [hit("130")])) == ["22"]
+assert "\u20b9200000, subject to" in text["22"] and "\u20b930000 in any other case" in text["22"]
+assert "New tax regime" not in said("That is not covered here.") and "New tax regime" not in said("Which bank (Section 129)?")
+
+assert "".join(rag._checked(iter(["Section 123 \u30101\u2020L1", "-L4\u3011\u301011\u2020L1\u3011.", " Done"]), "section 123", "q")) == "Section 123. Done"
+
 # late returns always search for the fee; other late things don't
 for q in ("What happens if I file my return late?", "I missed the ITR deadline", "What is the penalty for not filing a return?",
           "I forgot to file my tax return", "can I file my taxes after the due date", "didn't file ITR last year"):
@@ -98,6 +130,22 @@ assert "₹41,600" in ask("Residential plot, bought June 2018, I am a resident",
 assert "rural or urban" in ask("Bought June 2018, I am a resident", then, purchase_year=2018, purchase_month=6, resident=True)
 assert ask("rural farm land", then, land_type="rural_agricultural") == t.RURAL
 assert ask(first, sale_price=9e6) is None                       # an amount the user never typed is ignored
+
+# an empty answer moves on to the fallback model, and a cut-off one says so
+from types import SimpleNamespace as NS
+
+
+def fake_groq(*answers):
+    left = list(answers)
+    part = lambda text, finish=None: NS(choices=[NS(delta=NS(content=text), finish_reason=finish)])
+    rag._client = lambda: NS(chat=NS(completions=NS(create=lambda **k: iter([part(left[0][0]), part(None, left.pop(0)[1])]))))
+    return "".join(rag._groq_stream([]))
+
+
+assert fake_groq(("fine", "stop")) == "fine"
+assert fake_groq((None, "length"), ("from the fallback", "stop")) == "from the fallback"
+assert "cut short" in fake_groq(("half an ans", "length"))
+assert "try again" in fake_groq((None, "length"), (None, "length"))
 
 # years before the 2025 Act
 assert "2024-25" in rag.old_year_answer("What was the tax rate in FY 2024-25?")

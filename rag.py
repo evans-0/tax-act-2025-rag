@@ -305,23 +305,34 @@ def _groq_stream(messages: list[dict]) -> Iterator[str]:
         kwargs = dict(model=model, messages=messages, temperature=0.1,
                       max_completion_tokens=config.MAX_ANSWER_TOKENS, stream=True)
         if model.startswith("openai/gpt-oss"):
-            kwargs["reasoning_effort"] = config.REASONING_EFFORT
+            # The smaller fallback can spend its whole allowance on hidden reasoning and leave no answer.
+            kwargs["reasoning_effort"] = config.REASONING_EFFORT if n == 0 else "low"
         try:
             stream = client.chat.completions.create(**kwargs)
         except RateLimitError as e:
             if n + 1 < len(models):
                 continue  # this model's quota is used up; the next one has its own
             raise RateLimited(str(e)) from e
+        wrote, finish = False, None
         try:
             # Only the final answer is shown; the model's hidden reasoning arrives in a
             # separate field and is ignored here.
             for part in stream:
-                delta = part.choices[0].delta.content if part.choices else None
+                if not part.choices:
+                    continue
+                finish = part.choices[0].finish_reason or finish
+                delta = part.choices[0].delta.content
                 if delta:
+                    wrote = True
                     yield delta
         except RateLimitError as e:
             raise RateLimited(str(e)) from e
-        return
+        if wrote:
+            if finish == "length":
+                yield "\n\n*This answer was cut short. Ask a narrower question to get the rest.*"
+            return
+        log.warning("%s returned an empty answer (%s)", model, finish)
+    yield "I couldn't write an answer this time. Please try again in a minute."
 
 
 # --------------------------------------------------------------------------- land and building sales, in code
@@ -487,6 +498,8 @@ def word_amounts(text: str) -> set[int]:
 
 def _facts(text: str) -> dict[str, set[str]]:
     t = re.sub(r"[\u202f\u00a0\u2009]", " ", text).replace("\u2011", "-").lower()
+    # "seven tax years", "five successive tax years" are periods too
+    t = re.sub(r"(?<=[\s-])(?:(?:immediately|successive|consecutive|succeeding|preceding|tax|financial|assessment|calendar)[\s-]+)+(?=years\b)", "", t)
     t = re.sub(r"\b(" + "|".join(sorted(NUMBER_WORDS, key=len, reverse=True)) + r")\b(?=[ -](?:per cent|months?|years?|days?))",
                lambda m: NUMBER_WORDS[m[1]], t)
     norm = lambda n: f"{float(n.replace(',', '')):g}"
@@ -495,7 +508,7 @@ def _facts(text: str) -> dict[str, set[str]]:
             "section": {n.upper() for n in re.findall(r"\b(?:sections?|sec\.?|s\.)\s*(\d+[a-z]{0,3})", t)},
             "amount": {str(round(float(n.replace(",", "")) * UNITS.get((u or " ")[0], 1)))
                        for n, u in re.findall(r"(?:₹|rs\.?)\s*(\d[\d,]*(?:\.\d+)?)\s*(crores?|lakhs?|lacs?|l\b)?", t)}
-            | {n.replace(",", "") for n in re.findall(r"\b\d{1,3}(?:,\d{2,3})+\b", re.sub(r"(\d) ?, ?(?=\d)", r"\1,", t))}}
+            | {n.replace(",", "") for n in re.findall(r"\b\d{1,3}(?:,\d{2,3})*,\d{3}\b", re.sub(r"(\d) ,(?=\d)", r"\1,", t))}}
 
 
 def unsupported(text: str, evidence: str, asked: str) -> list[str]:
@@ -516,10 +529,11 @@ def unsupported(text: str, evidence: str, asked: str) -> list[str]:
 
 
 BR_RE = re.compile(r"\s*<br\s*/?>\s*(?:[-\u2013\u2022]\s+|[-\u2013\u2022](?=[A-Z]))?", re.IGNORECASE)
-HOLD_RE = re.compile(r"(?:\\|\s*<(?:b(?:r\s*/?)?)?|\s*<br\s*/?>\s*[-\u2013\u2022]?\s*)$", re.IGNORECASE)
+CITE_RE = re.compile(r"\s*【[^】]*】")  # the model's internal source markers, e.g. 【1†L1-L4】
+HOLD_RE = re.compile(r"(?:\\|\s*【[^】]{0,60}|\s*<(?:b(?:r\s*/?)?)?|\s*<br\s*/?>\s*[-\u2013\u2022]?\s*)$", re.IGNORECASE)
 
 
-def _checked(stream: Iterator[str], evidence: str, asked: str) -> Iterator[str]:
+def _checked(stream: Iterator[str], evidence: str, asked: str, notes: dict[str, str] | None = None) -> Iterator[str]:
     """Pass the answer through, turning LaTeX markers and <br> tags into text Streamlit renders, then append a
     warning for any figure that isn't in the sources."""
     text, held = "", ""
@@ -531,15 +545,64 @@ def _checked(stream: Iterator[str], evidence: str, asked: str) -> Iterator[str]:
         part = BR_RE.sub("; " if (text + part).rsplit("\n", 1)[-1].lstrip().startswith("|") else "\n", part)
         for a, b in (("\\[", "$$"), ("\\]", "$$"), ("\\(", "$"), ("\\)", "$"), ("\u202f", "\u00a0")):
             part = part.replace(a, b)
+        part = CITE_RE.sub("", part)
         text += part
         yield part
     if held:
         yield BR_RE.sub("", held)
+    extra = missing_note(text, notes or {})
+    if extra:
+        yield extra
     bad = unsupported(text, evidence, asked)
     if bad:
         log.warning("unsupported figures: %s", bad)
         yield ("\n\n---\n⚠️ **Not found in the sources for this answer:** " + ", ".join(bad) +
                ". Don't rely on " + ("it." if len(bad) == 1 else "these."))
+
+
+# --------------------------------------------------------------------------- what the default (new) regime takes away
+OPT_OUT = "The new regime is the default: it applies unless you opt out of it, for the old regime, under Section 202(4)."
+NOT_IN_NEW = f"not allowed under the new tax regime (Section 202(2)(a)(xii)). {OPT_OUT}"
+REGIME_NOTES = {s: f"The deduction under Section {s} is {NOT_IN_NEW}" for s in
+                "123 126 127 128 129 130 131 132 133 134 137 151 152 153 154".split()}
+REGIME_NOTES["129"] += " In the old regime it runs for the first year plus seven more tax years: eight tax years at most."
+REGIME_NOTES["124"] = ("The employer's pension contribution (Section 124(1)) is still deductible under the new tax regime, but the "
+                       f"deduction for your own contribution (Section 124(3)) is {NOT_IN_NEW}")
+REGIME_NOTES["22"] = ("Under the new tax regime, loan interest on a home you live in is not deductible (Section 202(2)(a)(v)), and a "
+                      f"loss from house property can't be set off against other income (Section 202(2)(b)(ii)). {OPT_OUT} In the old "
+                      "regime, the deduction for a home you live in is capped at ₹2,00,000 a year, or ₹30,000 if the conditions in "
+                      "Section 22(2)(a) aren't met. Section 22 is the main rule; Sections 130 and 131 only help with loans "
+                      "sanctioned in certain past years, and are not allowed under the new regime either (Section 202(2)(a)(xii)).")
+HOME_LOAN_RE = re.compile(r"\b(?:home|house|housing) loan|\bloan\b.*\b(?:house|home|flat)\b|\b(?:house|home|flat)\b.*\bloan\b", re.IGNORECASE)
+ALLOWANCES = [(re.compile(r"\bhra\b|house rent allowance|10\(13a\)", re.IGNORECASE), "The house rent allowance exemption", "11"),
+              (re.compile(r"\bl(?:ta|tc)\b|leave travel|10\(5\)", re.IGNORECASE), "The leave travel exemption", "8")]
+
+
+# "Can I claim X?" has a useful answer without knowing anything about the user, so it overrides rule 2 above.
+NO_QUESTIONS = """
+6. For THIS question, do not ask anything back, whatever rule 2 says. Answer it: first under the new regime (the default), then
+   under the old regime, with the limit and the conditions as a short list the user can check themselves against."""
+
+
+def regime_notes(question: str, hits: list[dict]) -> dict[str, str]:
+    """Section (or "" when the question itself names the allowance) -> what the default regime does to it. Looks at
+    the three best-matching sections only, so a weak match doesn't drag the note into unrelated answers."""
+    top = list(dict.fromkeys(h["section"] for h in hits
+                             if h["header"].startswith(config.ACT_NAME) and not h["title"].startswith("Definition of ")))[:3]
+    if HOME_LOAN_RE.search(question):  # the main rule; sections 130 and 131 only cover loans from certain past years
+        top = ["22"]
+    notes = {s: REGIME_NOTES[s] for s in top if s in REGIME_NOTES}
+    named = [f"{what} (Schedule III, Sl. No. {row}) is not allowed under the new tax regime (Section 202(2)(a)(i)). {OPT_OUT}"
+             for pattern, what, row in ALLOWANCES if pattern.search(question)]
+    return {**notes, **({"": " ".join(named)} if named else {})}
+
+
+def missing_note(text: str, notes: dict[str, str]) -> str:
+    """The note to add when an answer relies on such a deduction but never says that the new regime is the default."""
+    if re.search(r"\bdefault\b|\bopt(?:s|ed|ing)? out\b|\bunless you\b", text, re.IGNORECASE) or text.rstrip().endswith("?"):
+        return ""
+    used = [n for s, n in notes.items() if not s or re.search(rf"(?<![\d,]){s}(?![\d,])", text)]
+    return "\n\n**New tax regime:** " + " ".join(used[:2]) if used else ""
 
 
 def answer(question: str, history: list[dict] | None = None) -> tuple[Iterator[str], list[dict]]:
@@ -577,6 +640,12 @@ def answer(question: str, history: list[dict] | None = None) -> tuple[Iterator[s
         if re.search(r"salar", question, re.IGNORECASE):  # the standard deduction is easy to forget
             first = _evidence(("19",), ())[0]
             hits += [first] if first["id"] not in {h["id"] for h in hits} else []
+    notes = regime_notes(question, hits)
+    if "22" in notes and "22" not in [h["section"] for h in hits[:3]]:
+        hits = _evidence(("22",), ()) + [h for h in hits if h["section"] != "22"]
+    if notes:
+        have = {h["id"] for h in hits}
+        hits += [c for n, c in enumerate(_evidence(("202",), ())) if (n == 0 or "(xii) Chapter VIII" in c["text"]) and c["id"] not in have]
     _, chunks = load_index()
     known = {c["section"].upper() for c in chunks}
     missing = [sec for sec in SECTION_QUERY_RE.findall(question) if sec.upper() not in known]
@@ -588,6 +657,10 @@ def answer(question: str, history: list[dict] | None = None) -> tuple[Iterator[s
         context += "\n\nNote: " + "; ".join(
             f"section {o} is from the Income-tax Act, 1961; in the {config.ACT_NAME} the topic is in "
             f"{n if n.startswith('Schedule') else 'section ' + n}" for o, n in old.items()) + ". Tell the user this."
+    if notes:
+        context += ("\n\nNote, from Section 202: " + " ".join(notes.values()) + " If your answer relies on one of these, say this "
+                    "clearly near the start and in the bottom line. Never write \"if you opt for the new regime\": people are in it "
+                    "by default, and have to opt out under Section 202(4) to use the old one. ")
     missing = [m for m in missing if m.upper() not in old]
     if missing:
         context += (f"\n\nNote: the user mentioned section {', '.join(missing)}, which does not exist in the "
@@ -596,7 +669,7 @@ def answer(question: str, history: list[dict] | None = None) -> tuple[Iterator[s
     # Keep only the last few turns, trimmed, so follow-ups work within the tokens-per-minute limit.
     for turn in (history or [])[-config.HISTORY_TURNS:]:
         messages.append({"role": turn["role"], "content": turn["content"][:config.HISTORY_CHARS]})
-    messages.append({"role": "system", "content": f"{context}\n\n{CHECKLIST}"})
+    messages.append({"role": "system", "content": f"{context}\n\n{CHECKLIST}" + (NO_QUESTIONS if notes else "")})
     messages.append({"role": "user", "content": question})
     asked = " ".join([t["content"] for t in (history or []) if t["role"] == "user"] + [question])
-    return _checked(_groq_stream(messages), context, asked), hits
+    return _checked(_groq_stream(messages), context, asked, notes), hits
