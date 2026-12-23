@@ -1,0 +1,9 @@
+{
+  "act": "Income-tax Act, 2025",
+  "embed_model": "BAAI/bge-base-en-v1.5",
+  "built": "2026-12-23",
+  "sources": [
+    "Income_Tax_Act_2025_as_amended_by_FA_Act_2026.pdf"
+  ],
+  "chunks": 1807
+}

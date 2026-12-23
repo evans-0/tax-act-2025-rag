@@ -1,0 +1,132 @@
+[
+ [
+  [
+   "Say I earn 50L selling a land I bought about 10 years back for 35L, how much tax would I have to pay?",
+   "Is it agricultural land (rural or urban), or a residential/commercial plot? Are you a resident?"
+  ],
+  "It is a residential plot in a city, not agricultural. I am a resident individual, held it as an investment, bought it in 2016.",
+  "197",
+  [
+   "definition of capital asset, residential plot",
+   "tax on long-term capital gains, residential plot",
+   "exemption for transfer of residential plot"
+  ]
+ ],
+ [
+  [
+   "Say I earn 50L selling a land I bought about 10 years back for 35L, how much tax would I have to pay?",
+   "Is it agricultural land (rural or urban), or a residential/commercial plot? Are you a resident?"
+  ],
+  "It is a residential plot in a city, not agricultural. I am a resident individual, held it as an investment, bought it in 2016.",
+  "197",
+  [
+   "definition of capital asset, residential plot",
+   "tax on long-term capital gains, residential plot",
+   "exemption for transfer of residential plot"
+  ]
+ ],
+ [
+  [
+   "Say I earn 50L selling a land I bought about 10 years back for 35L, how much tax would I have to pay?",
+   "Is it agricultural land (rural or urban), or a residential/commercial plot?"
+  ],
+  "residential plot, yes resident",
+  "197",
+  [
+   "definition of capital asset, residential plot",
+   "tax on long-term capital gains, residential plot",
+   "exemption for transfer of residential plot, reinvestment in residential property"
+  ]
+ ],
+ [
+  [
+   "Say I earn 50L selling a land I bought about 10 years back for 35L, how much tax would I have to pay?",
+   "Is it agricultural land (rural or urban), or a residential/commercial plot?"
+  ],
+  "residential plot, yes resident",
+  "197",
+  [
+   "definition of capital asset, residential plot",
+   "tax on long-term capital gains, residential plot",
+   "exemption for transfer of residential plot, reinvestment in residential property"
+  ]
+ ],
+ [
+  [
+   "I sold shares last month, how much tax?",
+   "Were they listed, and how long did you hold them?"
+  ],
+  "listed, held for 5 months",
+  "196",
+  [
+   "definition of short-term capital asset, listed equity shares",
+   "tax on short-term capital gains, listed equity shares",
+   "exemption for short-term capital gains, listed equity shares"
+  ]
+ ],
+ [
+  [
+   "I sold shares last month, how much tax?",
+   "Were they listed, and how long did you hold them?"
+  ],
+  "listed, held for 5 months",
+  "196",
+  [
+   "definition of short-term capital asset, listed equity shares",
+   "tax on short-term capital gains, listed equity shares",
+   "exemption for short-term capital gains, listed equity shares"
+  ]
+ ],
+ [
+  [
+   "How much can I deduct for rent?",
+   "Do you receive HRA from your employer?"
+  ],
+  "no, I am self employed",
+  "134",
+  [
+   "deduction for rent paid by self-employed person",
+   "income from house property, letting out property",
+   "definition of house property"
+  ]
+ ],
+ [
+  [
+   "How much can I deduct for rent?",
+   "Do you receive HRA from your employer?"
+  ],
+  "no, I am self employed",
+  "134",
+  [
+   "deduction for rent paid by self-employed person",
+   "income from house property, letting out property",
+   "definition of house property"
+  ]
+ ],
+ [
+  [
+   "What is the deduction for PPF?",
+   "Up to Rs 1,50,000 under section 123."
+  ],
+  "and for health insurance?",
+  "126",
+  [
+   "deduction for health insurance premium, medical insurance, preventive health check-up",
+   "limit of deduction for health insurance premium for self, family, parents",
+   "definition of preventive health check-up for deduction"
+  ]
+ ],
+ [
+  [
+   "What is the deduction for PPF?",
+   "Up to Rs 1,50,000 under section 123."
+  ],
+  "and for health insurance?",
+  "126",
+  [
+   "deduction for health insurance premium, medical insurance, preventive health check-up",
+   "limit of deduction for health insurance premium for self, family, parents",
+   "definition of preventive health check-up for deduction"
+  ]
+ ]
+]

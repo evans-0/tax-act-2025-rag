@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+# The source PDFs stay local; only the built index ships with the app.
+data/*.pdf

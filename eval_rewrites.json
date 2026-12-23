@@ -1,0 +1,202 @@
+{
+ "What is a tax year?": [
+  "definition of previous year",
+  "assessment year",
+  "financial year"
+ ],
+ "When does the Act come into force?": [
+  "commencement of the Income-tax Act, 2025",
+  "date of coming into force of the new income tax law",
+  "effective date of the Income-tax Act, 2025"
+ ],
+ "How is income from house property computed?": [
+  "income from house property",
+  "gross annual value of a house property",
+  "standard deduction for house property"
+ ],
+ "What is the standard deduction for salaried employees?": [
+  "standard deduction for income from salaries",
+  "amount of standard deduction allowed to salaried employees",
+  "conditions and limits for standard deduction in salary income"
+ ],
+ "Can I claim a deduction for life insurance premium and PPF?": [
+  "deduction for life insurance premium paid",
+  "deduction for contribution to public provident fund",
+  "limit of deduction for life insurance premium and public provident fund"
+ ],
+ "What does section 80C say?": [
+  "deduction for investment in specified instruments and schemes",
+  "deduction for life insurance premium, education loan interest, principal repayment of housing loan",
+  "limit of deduction under section 80C"
+ ],
+ "What is the deduction for rent paid if I do not get HRA?": [
+  "deduction for rent paid under house property",
+  "conditions for claiming deduction for rent paid without housing rent allowance",
+  "limit on deduction for rent paid"
+ ],
+ "When is TDS deducted on rent payments?": [
+  "tax deducted at source on rent paid",
+  "threshold for deducting tax on rent payments",
+  "rate of tax deducted at source on rent"
+ ],
+ "How are long-term capital gains taxed?": [
+  "tax on long-term capital gains",
+  "definition of long-term capital asset",
+  "exemption from tax on long-term capital gains"
+ ],
+ "how is capital gains taxed?": [
+  "tax on long-term capital gains",
+  "tax on short-term capital gains",
+  "exemption from tax on capital gains"
+ ],
+ "Say I earn 50L selling a land I bought about 10 years back for 35L, how much tax would I have to pay?": [
+  "long-term capital gains on transfer of land",
+  "indexation of cost of acquisition for land held for more than 24 months",
+  "tax rate on long-term capital gains from land"
+ ],
+ "What is the penalty for not filing a return?": [
+  "penalty for failure to file return of income",
+  "late filing fee for return of income",
+  "conditions and procedure for levy of penalty for non-filing"
+ ],
+ "What are the tax rates for individuals?": [
+  "tax rates for individuals",
+  "slab rates for income of individuals",
+  "tax on total income of an individual"
+ ],
+ "income tax slab rates new regime": [
+  "income tax slab rates new regime",
+  "tax rates for individuals under new tax regime",
+  "exemption of basic exemption limit under new regime"
+ ],
+ "What does section 393 cover?": [
+  "definition of \"tax\" in the Income-tax Act",
+  "interpretation of terms used in the Act",
+  "general provisions for interpretation and construction"
+ ],
+ "Is agricultural income taxable?": [
+  "definition of agricultural income",
+  "exclusion of agricultural income from total income",
+  "tax on income from agriculture"
+ ],
+ "Who counts as a resident of India for tax?": [
+  "determination of residential status of an individual",
+  "physical presence in India during the previous year",
+  "residential status of a non-resident and resident but not ordinarily resident"
+ ],
+ "I sold my house and bought another one, do I pay tax?": [
+  "exemption from tax on long-term capital gains on sale of residential house",
+  "reinvestment of capital gains in purchase of another residential house",
+  "conditions for exemption on transfer of residential house property"
+ ],
+ "Can I save tax on property sale by buying bonds?": [
+  "exemption of long-term capital gains on sale of residential property",
+  "investment in specified bonds for exemption of long-term capital gains",
+  "conditions and limits for exemption on reinvestment in bonds"
+ ],
+ "tax on profit from selling shares within a year": [
+  "short-term capital gains on shares",
+  "tax rate on short-term capital gains",
+  "holding period for shares as capital asset"
+ ],
+ "health insurance premium deduction for my parents": [
+  "deduction for health insurance premium, medical insurance, preventive health check-up",
+  "limit of deduction for health insurance premium paid for parents",
+  "exemption for health insurance premium paid for senior citizen parents"
+ ],
+ "education loan interest deduction": [
+  "deduction for interest on loan taken for higher education",
+  "eligibility conditions for deduction of interest on education loan",
+  "limit on deduction for interest paid on education loan"
+ ],
+ "I donated to a charity, can I deduct it?": [
+  "deduction for donation to charitable institutions",
+  "conditions for deduction of charitable donation",
+  "limit on deduction for donation to charitable institutions"
+ ],
+ "Does savings account interest get any deduction?": [
+  "income from other sources",
+  "deduction for interest on savings account",
+  "tax on interest income"
+ ],
+ "tax rebate for people with low income": [
+  "rebate of income tax for individuals with low income",
+  "conditions and limit for tax rebate on total income",
+  "exemption from tax for resident individuals with income below specified threshold"
+ ],
+ "My company gave me a car and a rent free flat, is it taxable?": [
+  "perquisite value of car provided by employer",
+  "perquisite value of rent free accommodation",
+  "tax on perquisites as part of salary income"
+ ],
+ "Can I set off my business loss against my salary?": [
+  "set off of business loss against income from salary",
+  "rules for adjustment of loss from one head against income from another head",
+  "conditions for carrying forward business loss"
+ ],
+ "how long can I carry forward losses from selling shares": [
+  "carry forward of loss from transfer of shares",
+  "set off of capital loss against capital gains",
+  "period for carry forward of unabsorbed capital loss"
+ ],
+ "I run a small shop, can I pay tax on a presumed profit without books?": [
+  "presumptive taxation for small business income",
+  "conditions for opting for presumptive income scheme",
+  "rate of tax on presumptive income for small businesses"
+ ],
+ "when must a business get its accounts audited for tax": [
+  "compulsory audit of accounts of a business",
+  "threshold for audit of books of accounts",
+  "tax on income of a business requiring audit"
+ ],
+ "How much depreciation can I claim on machinery?": [
+  "depreciation on machinery and plant",
+  "rate of depreciation for machinery and plant",
+  "method of computing depreciation on machinery"
+ ],
+ "When do I have to pay advance tax and in how many instalments?": [
+  "advance tax payment due dates and instalments",
+  "computation of advance tax liability",
+  "penalty for non-payment or underpayment of advance tax"
+ ],
+ "I forgot to report income last year, can I file again?": [
+  "filing of revised return of income",
+  "filing of belated return of income",
+  "time limit for filing return of income"
+ ],
+ "Is there interest on my delayed refund?": [
+  "interest on delayed refund of income tax",
+  "rate of interest on refund of excess tax",
+  "conditions for payment of interest on delayed refund"
+ ],
+ "Can I accept a loan of 50000 in cash?": [
+  "penalty for receipt of cash in excess of specified limit",
+  "exemption from penalty for receipt of cash",
+  "threshold limit for receipt of cash in a day"
+ ],
+ "I gave my wife money and she earns interest on it, who pays tax?": [
+  "clubbing of income, income of spouse",
+  "tax on income of spouse, transfer of assets to spouse",
+  "exemption for income of spouse, clubbing provisions"
+ ],
+ "How do I appeal against an assessment order?": [
+  "appeal against an order of the Assessing Officer",
+  "time limit for filing an appeal to the Appellate Authority",
+  "grounds for appeal and procedure for hearing"
+ ],
+ "money found in my bank account that I cannot explain": [
+  "unexplained money found in bank account",
+  "tax on unexplained income",
+  "assessment of unexplained credits"
+ ],
+ "Do I need a PAN card?": [
+  "mandatory requirement of permanent account number for filing return of income",
+  "obligation to obtain permanent account number for certain transactions",
+  "penalty for failure to furnish permanent account number"
+ ],
+ "Can the tax department search my house?": [
+  "search and seizure of premises",
+  "powers of income-tax officer to search",
+  "procedure for search of residential premises"
+ ]
+}

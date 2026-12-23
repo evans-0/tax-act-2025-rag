@@ -1,0 +1,11 @@
+# Exact versions this was tested with (Python 3.13).
+# CPU build of PyTorch: the default Linux build adds gigabytes of GPU files a free server can't use.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu
+streamlit==1.69.0
+groq==1.7.0
+sentence-transformers==6.3.0
+transformers==5.27.1
+numpy==2.5.5
+pymupdf==2.3
+python-dotenv==1.2.4
