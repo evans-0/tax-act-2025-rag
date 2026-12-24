@@ -167,6 +167,51 @@ assert fake_groq((None, "length"), ("from the fallback", "stop")) == "from the f
 assert "cut short" in fake_groq(("half an ans", "length"))
 assert "try again" in fake_groq((None, "length"), (None, "length"))
 
+# a slow, unreachable or failing model hands over to the fallback, unless part of the answer is already shown
+import groq
+import httpx
+
+REQ = httpx.Request("POST", "http://test")
+TIMEOUT = groq.APITimeoutError(request=REQ)
+DOWN = groq.InternalServerError("down", response=httpx.Response(503, request=REQ), body=None)
+BUSY = groq.RateLimitError("busy", response=httpx.Response(429, request=REQ), body=None)
+BAD_KEY = groq.AuthenticationError("bad key", response=httpx.Response(401, request=REQ), body=None)
+
+
+def failing_groq(*plans):
+    """Each model's plan: an error raised at once, or a list of text pieces and errors that arrive in turn."""
+    left, used = list(plans), []
+
+    def create(**k):
+        used.append(k["model"])
+        plan = left.pop(0)
+        if isinstance(plan, Exception):
+            raise plan
+
+        def parts():
+            for x in plan:
+                if isinstance(x, Exception):
+                    raise x
+                yield NS(choices=[NS(delta=NS(content=x), finish_reason=None)])
+        return parts()
+
+    rag._client = lambda: NS(chat=NS(completions=NS(create=create)))
+    try:
+        return "".join(rag._groq_stream([])), len(used)
+    except Exception as e:
+        return type(e).__name__, len(used)
+
+
+for err in (TIMEOUT, DOWN, BUSY, groq.APIConnectionError(request=REQ)):
+    assert failing_groq(err, ["backup"]) == ("backup", 2), err
+for err in (httpx.ReadTimeout("slow"), BUSY):  # fails after connecting, before any text
+    assert failing_groq([err], ["backup"]) == ("backup", 2), err
+text, used = failing_groq(["half an ans", httpx.ReadTimeout("slow")], ["backup"])
+assert text.startswith("half an ans") and "incomplete" in text and "backup" not in text and used == 1
+assert failing_groq(TIMEOUT, TIMEOUT) == ("APITimeoutError", 2)
+assert failing_groq(TIMEOUT, BUSY) == ("RateLimited", 2)
+assert failing_groq(BAD_KEY, ["backup"]) == ("AuthenticationError", 1)  # a wrong key is not hidden by the fallback
+
 # years before the 2025 Act
 assert "2024-25" in rag.old_year_answer("What was the tax rate in FY 2024-25?")
 assert "income earned in 2025-26" in rag.old_year_answer("slab rates for AY 2026-27")

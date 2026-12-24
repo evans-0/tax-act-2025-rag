@@ -229,13 +229,15 @@ Output only the queries: no numbering, no explanations."""
 
 
 def _client():
+    import httpx
     from groq import Groq
 
     api_key = os.getenv("GROQ_API_KEY")
     if not api_key:
         raise RuntimeError("GROQ_API_KEY is not set (add it to .env locally, or as a Space secret).")
-    # No silent retry-with-backoff on rate limits: fail fast so the fallback model can take over.
-    return Groq(api_key=api_key, max_retries=0)
+    # No silent retries, and no long waits (Groq's own default is 60 seconds): fail fast so the fallback
+    # model can take over. For a streamed answer this is the longest silence allowed, not the total time.
+    return Groq(api_key=api_key, max_retries=0, timeout=httpx.Timeout(config.GROQ_TIMEOUT, connect=5))
 
 
 def _small_model(system: str, user: str, max_tokens: int) -> str:
@@ -293,8 +295,12 @@ def rewrite_queries(question: str, history: list[dict] | None = None) -> list[st
 
 
 def _groq_stream(messages: list[dict]) -> Iterator[str]:
-    from groq import RateLimitError
+    import httpx
+    from groq import APIConnectionError, InternalServerError, RateLimitError
 
+    # Slow, unreachable or failing: worth trying the other model. (A timeout is an APIConnectionError; one that
+    # happens while the answer is arriving comes straight from httpx.) Bad requests or keys are not in this list.
+    unavailable = (APIConnectionError, InternalServerError, httpx.TransportError)
     client = _client()
 
     models = [config.GROQ_MODEL]
@@ -307,17 +313,11 @@ def _groq_stream(messages: list[dict]) -> Iterator[str]:
         if model.startswith("openai/gpt-oss"):
             # The smaller fallback can spend its whole allowance on hidden reasoning and leave no answer.
             kwargs["reasoning_effort"] = config.REASONING_EFFORT if n == 0 else "low"
-        try:
-            stream = client.chat.completions.create(**kwargs)
-        except RateLimitError as e:
-            if n + 1 < len(models):
-                continue  # this model's quota is used up; the next one has its own
-            raise RateLimited(str(e)) from e
-        wrote, finish = False, None
+        last, wrote, finish = n + 1 == len(models), False, None
         try:
             # Only the final answer is shown; the model's hidden reasoning arrives in a
             # separate field and is ignored here.
-            for part in stream:
+            for part in client.chat.completions.create(**kwargs):
                 if not part.choices:
                     continue
                 finish = part.choices[0].finish_reason or finish
@@ -325,8 +325,16 @@ def _groq_stream(messages: list[dict]) -> Iterator[str]:
                 if delta:
                     wrote = True
                     yield delta
-        except RateLimitError as e:
-            raise RateLimited(str(e)) from e
+        except (RateLimitError, *unavailable) as e:
+            log.warning("%s failed: %s", model, type(e).__name__)
+            if wrote:  # part of the answer is already on screen, so don't start a second one under it
+                yield "\n\n*The connection dropped, so this answer is incomplete. Please ask again.*"
+                return
+            if not last:
+                continue  # the next model has its own quota and may be reachable
+            if isinstance(e, RateLimitError):
+                raise RateLimited(str(e)) from e
+            raise
         if wrote:
             if finish == "length":
                 yield "\n\n*This answer was cut short. Ask a narrower question to get the rest.*"

@@ -20,9 +20,10 @@ QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 
 # Groq chat models. Groq retires models from time to time: check console.groq.com/docs/models.
 # Free-plan limits are per model (10 req/min, 100 req/day, 8K tokens/min each), so when the
-# main model is rate-limited we retry once on the fallback, which has its own separate quota.
+# main model is rate-limited, slow or down we retry once on the fallback, which has its own separate quota.
 GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 GROQ_FALLBACK_MODEL = os.getenv("GROQ_FALLBACK_MODEL", "openai/gpt-oss-20b")  # "" to disable
+GROQ_TIMEOUT = 20  # seconds without any reply before trying the other model
 # gpt-oss models "think" before answering, and those hidden tokens count against the quota.
 # "low" was tried: it misread s.197 and filled gaps from memory. "medium" fixed most of that for ~1s more.
 REASONING_EFFORT = os.getenv("REASONING_EFFORT", "medium")
