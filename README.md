@@ -24,6 +24,22 @@ is among those sent to the model.
 The search was tuned on these same questions, so expect somewhat less on new ones. This measures **search**, not whether the
 written answer is right; answers were only checked by hand on a small number of questions.
 
+### Unseen questions: a harder test
+
+The 41 questions above were used while building, and they only check the search. These were not used for building, were run once with
+no tuning, and grade the **written answer** against the Act. The answer key was saved before the run.
+
+| Set | Right | Partly right | Wrong |
+|---|---|---|---|
+| 20 detailed questions in legal wording (24 December 2026) | **8** | 7 | 5 |
+| 20 everyday questions, new topics | not run yet | | |
+| 20 everyday questions, same topics as the first set | not run yet | | |
+
+The search found every expected section for 12 of the 15 questions in the first set that have one. The worst answer said a
+deduction scheme from the 1961 Act still exists; the 2025 Act never mentions it. Grades are a first pass by Claude, which helped
+build the app. Questions and keys are in `eval_heldout.json`; every answer and the reason for its grade is in
+`eval_heldout_results.json`.
+
 ## What went wrong, and what fixed it
 
 1. **The PDF mixed in repealed law.** Footnotes quoting replaced text had been indexed in 65 sections. The parser now reads *fonts*:

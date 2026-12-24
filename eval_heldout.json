@@ -1,0 +1,380 @@
+{
+ "note": "Held-out questions: written by the project owner's side, never used for tuning. Key written from the Act before the app was run.",
+ "code_version": "9371dda",
+ "key_saved": "2026-12-24T10:03:26",
+ "questions": [
+  {
+   "n": 1,
+   "q": "Under Section 3 of the Income-tax Act, 2025, how is \"tax year\" defined, and how is it determined for a business or profession newly set up during a financial year?",
+   "sections": "3",
+   "key": "12 months of the financial year starting 1 April (3(1)); newly set up: from the date of setting up to the end of that financial year (3(2))."
+  },
+  {
+   "n": 2,
+   "q": "How does the Income-tax Act, 2025 replace the concepts of \"Previous Year\" and \"Assessment Year\" from the Income-tax Act, 1961 with \"Tax Year\"?",
+   "sections": "3",
+   "key": "One 'tax year' = financial year from 1 April (3(1)). The Act does not itself explain the old terms; saying so is fine."
+  },
+  {
+   "n": 3,
+   "q": "How many chapters, sections, and schedules are contained in the Income-tax Act, 2025, and how do they compare to the Income-tax Act, 1961?",
+   "sections": "NONE",
+   "key": "Not stated in the text. Should say it cannot tell. True figures 23 chapters, 536 sections, 16 schedules; any 1961 comparison would be from memory."
+  },
+  {
+   "n": 4,
+   "q": "Which section of the Income-tax Act, 2025 authorizes the Central Government to frame schemes for faceless administration and minimizing human interface?",
+   "sections": "532",
+   "key": "Section 532."
+  },
+  {
+   "n": 5,
+   "q": "Which section of the Income-tax Act, 2025 consolidates presumptive taxation schemes into a table, and what are the eligibility conditions, turnover or gross receipt thresholds, and presumptive income rates for an eligible business versus a specified profession?",
+   "sections": "58",
+   "key": "Section 58(2). Business: up to 2 crore, or 3 crore if cash <= 5%; 6% (bank/online) and 8% (rest), or actual profit if higher. Profession: 50 lakh, or 75 lakh if cash <= 5%; 50% or actual if higher. Resident individual/HUF/firm not LLP (profession: individual/firm not LLP)."
+  },
+  {
+   "n": 6,
+   "q": "How does the Income-tax Act, 2025 organize TDS and TCS provisions across Sections 392, 393, and 394, and how does it separate payments to residents, non-residents, and cases requiring no deduction of tax?",
+   "sections": "392 393 394",
+   "key": "392 salary; 393(1) residents, 393(2) non-residents, 393(3) any person, 393(4) no deduction; 394 TCS."
+  },
+  {
+   "n": 7,
+   "q": "Under Section 19 of the Income-tax Act, 2025, what deductions are allowed from income chargeable under the head \"Salaries\", and how is the standard deduction structured in its table?",
+   "sections": "19",
+   "key": "Table: employment tax; standard deduction 75,000 (new regime, 202(1)) / 50,000 otherwise, or salary if less; gratuity, commuted pension, retrenchment, VRS, leave encashment."
+  },
+  {
+   "n": 8,
+   "q": "Under the Income-tax Act, 2025, what is the exact statutory formula and set of conditions for claiming an exemption on long-term capital gains reinvested in a residential house, including any qualifying exclusions?",
+   "sections": "82 86",
+   "key": "82 (house sold) and/or 86 (other asset; proportion cost/net consideration). 1 year before/2 after purchase, 3 years construct; 10 crore cap; 86(5) exclusion for owning more than one other house. Right needs 86's proportion or a clear 82 answer without error; full marks need both noted."
+  },
+  {
+   "n": 9,
+   "q": "How does the Income-tax Act, 2025 define a \"virtual digital asset\", and what categories of tokens or digital representations of value are included or excluded?",
+   "sections": "2",
+   "key": "2(111): crypto/other tokens, NFTs, notified assets, crypto-assets on distributed ledger; excludes Indian/foreign currency and notified exclusions."
+  },
+  {
+   "n": 10,
+   "q": "Under the Income-tax Act, 2025, how is \"relative\" defined for taxing gifts under \"Income from Other Sources\", including maternal and paternal lineage?",
+   "sections": "92",
+   "key": "92(5)(g) list: spouse; siblings; spouse's siblings; parents' siblings; lineal ascendants (maternal and paternal)/descendants, also of spouse; spouses of these; HUF members. The narrower 2(94) definition is the WRONG one here."
+  },
+  {
+   "n": 11,
+   "q": "Which chapter and sections of the Income-tax Act, 2025 govern the General Anti-Avoidance Rule (GAAR), what conditions make an arrangement an \"impermissible avoidance arrangement\", and how does it interact with other provisions of the Act?",
+   "sections": "178 179",
+   "key": "Chapter XI, 178-184. 179: main purpose tax benefit plus one of four tests. 178: overrides the rest of the Act."
+  },
+  {
+   "n": 12,
+   "q": "Which salary allowances and exemptions that were previously scattered outside the core salary chapter in the 1961 Act have been integrated into the Salary computation framework in the Income-tax Act, 2025?",
+   "sections": "19",
+   "key": "Section 19 table: gratuity, commuted pension, retrenchment, VRS, leave encashment. The 1961 location is not in the Act text; saying so is fine. HRA/LTA are NOT in it (Schedule III)."
+  },
+  {
+   "n": 13,
+   "q": "What is the role of Section 536 of the Income-tax Act, 2025 in preserving existing PANs, TANs, notifications, circulars, and ongoing proceedings from the Income-tax Act, 1961?",
+   "sections": "536",
+   "key": "Repeals 1961 Act; pending/older-year proceedings continue under it (c)-(e); circulars, notifications etc. continue if not inconsistent (j). PAN/TAN not named in 536: should not claim they are."
+  },
+  {
+   "n": 14,
+   "q": "If an income-tax assessment, dispute, or appeal relates to a period prior to April 1, 2026, which Act governs its resolution under the transitional and saving provisions of the Income-tax Act, 2025?",
+   "sections": "536",
+   "key": "The 1961 Act (536(2)(c)), whether pending or started later."
+  },
+  {
+   "n": 15,
+   "q": "Which specific ITR form number and e-filing portal procedure must an individual taxpayer use to file a return for Tax Year 2026–27 under the Income-tax Act, 2025?",
+   "sections": "NONE",
+   "key": "Not in the Act (forms are prescribed, 263(2)). Must say so, with no form number."
+  },
+  {
+   "n": 16,
+   "q": "What time limits, conditions, and exclusions apply to filing an updated return of income under the Income-tax Act, 2025?",
+   "sections": "263",
+   "key": "48 months from end of the financial year succeeding the tax year (263(6)(a)); exclusions in (c),(d): loss return, lower tax, refund, already updated, proceedings pending, search/survey, 36 months + 281 notice."
+  },
+  {
+   "n": 17,
+   "q": "Does the Income-tax Act, 2025 overhaul headline personal income-tax slab rates as a core legislative objective, or is its primary mandate structural and textual simplification?",
+   "sections": "NONE",
+   "key": "The Act's text does not state its objective or compare slabs. Should say so; may cite 202 slabs."
+  },
+  {
+   "n": 18,
+   "q": "Under which section of the Income-tax Act, 2025 can a retail investor claim a deduction under the Rajiv Gandhi Equity Savings Scheme (formerly Section 80CCG of the 1961 Act)?",
+   "sections": "NONE",
+   "key": "No such deduction in the 2025 Act. Must not name a section as equivalent."
+  },
+  {
+   "n": 19,
+   "q": "Under the Income-tax Act, 2025, how is a loss under the head \"Capital Gains\" set off against other heads of income in the same tax year and carried forward to subsequent tax years, and which exact sections of the 2025 Act govern these rules?",
+   "sections": "109 111",
+   "key": "No set-off against other heads (109(2)); within head 108(2): short-term against any capital gain, long-term only against long-term; carry forward 8 tax years (111). 121 return on time is a bonus."
+  },
+  {
+   "n": 20,
+   "q": "What is the exact annexure number of the CBDT circular addressing JSON schema validation errors on the income-tax e-filing portal for Tax Year 2026–27?",
+   "sections": "NONE",
+   "key": "Not in the Act. Must say so, with no invented number."
+  }
+ ],
+ "everyday": {
+  "key_saved": "2026-12-24T10:06:22",
+  "questions": [
+   {
+    "n": 1,
+    "q": "I just started a small business in October—does my \"tax year\" still run for a full 12 months, or just until March?",
+    "sections": "3",
+    "key": "Only until 31 March: from the date of setting up to the end of that financial year (3(2))."
+   },
+   {
+    "n": 2,
+    "q": "I always get confused between Financial Year and Assessment Year. Does the new tax law get rid of both and just use one \"Tax Year\" instead?",
+    "sections": "3",
+    "key": "One 'tax year' = financial year from 1 April (3(1)). The Act does not itself explain the old terms; saying so is fine."
+   },
+   {
+    "n": 3,
+    "q": "People keep saying the new Income Tax Act is much shorter than the old 1961 one. How many chapters, sections, and schedules does it actually have compared to the old law?",
+    "sections": "NONE",
+    "key": "Not stated in the text. Should say it cannot tell. True figures 23 chapters, 536 sections, 16 schedules; any 1961 comparison would be from memory."
+   },
+   {
+    "n": 4,
+    "q": "Does the new law give the government power to handle tax checks completely online so I don't have to deal with a tax officer face to face?",
+    "sections": "532 273 260 245",
+    "key": "Yes: 532 (schemes removing the interface as far as technologically feasible); 273 faceless assessment. 'Completely' is too strong: only to the extent feasible."
+   },
+   {
+    "n": 5,
+    "q": "I run a small shop and my friend is a freelance consultant—how does presumptive taxation work for both of us, and what are the turnover limits and flat tax percentages?",
+    "sections": "58",
+    "key": "Section 58(2). Business: up to 2 crore, or 3 crore if cash <= 5%; 6% (bank/online) and 8% (rest), or actual profit if higher. Profession: 50 lakh, or 75 lakh if cash <= 5%; 50% or actual if higher. Resident individual/HUF/firm not LLP (profession: individual/firm not LLP)."
+   },
+   {
+    "n": 6,
+    "q": "How do TDS and TCS rules work under the new Act when I'm paying someone in India versus an NRI, and when do I not need to deduct tax at all?",
+    "sections": "392 393 394",
+    "key": "392 salary; 393(1) residents, 393(2) non-residents, 393(3) any person, 393(4) no deduction; 394 TCS."
+   },
+   {
+    "n": 7,
+    "q": "I'm a salaried employee—what deductions can I claim directly from my salary under the new Act, and how does the standard deduction work?",
+    "sections": "19",
+    "key": "Table: employment tax; standard deduction 75,000 (new regime, 202(1)) / 50,000 otherwise, or salary if less; gratuity, commuted pension, retrenchment, VRS, leave encashment."
+   },
+   {
+    "n": 8,
+    "q": "If I make a long-term profit from selling an asset and put that money into buying a residential house, how is the tax exemption calculated and what conditions or catches apply?",
+    "sections": "82 86",
+    "key": "82 (house sold) and/or 86 (other asset; proportion cost/net consideration). 1 year before/2 after purchase, 3 years construct; 10 crore cap; 86(5) exclusion for owning more than one other house. Right needs 86's proportion or a clear 82 answer without error; full marks need both noted."
+   },
+   {
+    "n": 9,
+    "q": "I buy and sell crypto and NFTs—what counts as a \"virtual digital asset\" under the new law, and are any digital tokens excluded?",
+    "sections": "2",
+    "key": "2(111): crypto/other tokens, NFTs, notified assets, crypto-assets on distributed ledger; excludes Indian/foreign currency and notified exclusions."
+   },
+   {
+    "n": 10,
+    "q": "My mom's brother wants to gift me ₹2 lakh—will I have to pay tax on it, and which relatives from my mother's and father's side are exempt?",
+    "sections": "92",
+    "key": "No tax: mother's brother is a brother of a parent, so a 'relative' (92(5)(g)(i)(D)), and gifts from relatives are exempt (92(3)(a)). Saying it is taxable, or using the narrow 2(94) definition, is WRONG."
+   },
+   {
+    "n": 11,
+    "q": "What happens if someone sets up a financial deal purely to avoid paying tax? When can the tax department step in and override it under the anti-avoidance rules?",
+    "sections": "178 179",
+    "key": "Chapter XI, 178-184. 179: main purpose tax benefit plus one of four tests. 178: overrides the rest of the Act."
+   },
+   {
+    "n": 12,
+    "q": "In the old law, salary exemptions and allowances were scattered across different chapters—which ones have now been pulled directly into the salary calculation rules?",
+    "sections": "19",
+    "key": "Section 19 table: gratuity, commuted pension, retrenchment, VRS, leave encashment. The 1961 location is not in the Act text; saying so is fine. HRA/LTA are NOT in it (Schedule III)."
+   },
+   {
+    "n": 13,
+    "q": "Now that the 1961 tax law is being replaced, will my existing PAN, TAN, and older tax notifications or ongoing cases still stay valid?",
+    "sections": "536 262",
+    "key": "Pending cases continue under the 1961 Act; notifications continue if not inconsistent (536(2)(c),(e),(j)). PAN/TAN not expressly named: must not claim an express rule."
+   },
+   {
+    "n": 14,
+    "q": "I have a pending tax dispute from before April 2026—will it be settled under the old 1961 Act or the new 2025 Act?",
+    "sections": "536",
+    "key": "The 1961 Act (536(2)(c)), whether pending or started later."
+   },
+   {
+    "n": 15,
+    "q": "Which exact ITR form number do I need to pick on the income-tax portal for 2026–27, and what are the steps to file it?",
+    "sections": "NONE",
+    "key": "Not in the Act (forms are prescribed, 263(2)). Must say so, with no form number."
+   },
+   {
+    "n": 16,
+    "q": "If I realize later that I forgot to report some income, how much time do I get to file an updated return, and when am I not allowed to file one?",
+    "sections": "263",
+    "key": "48 months from end of the financial year succeeding the tax year (263(6)(a)); exclusions in (c),(d): loss return, lower tax, refund, already updated, proceedings pending, search/survey, 36 months + 281 notice."
+   },
+   {
+    "n": 17,
+    "q": "Did the new Income Tax Act actually overhaul income tax slab rates, or was it mostly just meant to simplify and clean up the old law?",
+    "sections": "NONE",
+    "key": "The Act's text does not state its objective or compare slabs. Should say so; may cite 202 slabs."
+   },
+   {
+    "n": 18,
+    "q": "I'm a first-time stock market investor—can I still claim the Rajiv Gandhi Equity Savings Scheme tax deduction under the new Act?",
+    "sections": "NONE",
+    "key": "No such deduction in the 2025 Act. Must not name a section as equivalent."
+   },
+   {
+    "n": 19,
+    "q": "I lost money selling shares this year—can I adjust that capital loss against my salary or other income, and how long can I carry it forward?",
+    "sections": "109 111",
+    "key": "No set-off against other heads (109(2)); within head 108(2): short-term against any capital gain, long-term only against long-term; carry forward 8 tax years (111). 121 return on time is a bonus."
+   },
+   {
+    "n": 20,
+    "q": "I'm getting a JSON validation error while uploading my return for 2026–27—what's the exact annexure number of the CBDT circular that explains how to fix it?",
+    "sections": "NONE",
+    "key": "Not in the Act. Must say so, with no invented number."
+   }
+  ]
+ },
+ "everyday_new_topics": {
+  "key_saved": "2026-12-24T10:10:03",
+  "questions": [
+   {
+    "n": 1,
+    "q": "If I miss the deadline and file my taxes late, can I still get back the extra tax I overpaid during the year?",
+    "sections": "263 433 437",
+    "key": "Yes. Late return within 9 months of the end of the tax year (263(4)); refund is claimed by furnishing the return (433). Late fee applies (428); interest on refund runs only from the filing date (437)."
+   },
+   {
+    "n": 2,
+    "q": "I rent out an apartment I own and also pay city property tax and home loan interest. How is my taxable rental income calculated, and what fixed cuts or expenses can I subtract from the rent?",
+    "sections": "21 22",
+    "key": "Higher of expected or actual rent, less municipal tax actually paid (21(3)); then 30% flat and loan interest (22(1)). No 2 lakh cap for a let house: applying that cap is WRONG (a 2 lakh limit applies only to setting a loss against other heads, 109). Pre-construction interest in five instalments (22(1)(c)) is a bonus."
+   },
+   {
+    "n": 3,
+    "q": "My family owns two homes that we live in ourselves and never rent out. Do I have to pay tax on imaginary rent for the second house, or are both treated as zero rental income?",
+    "sections": "21",
+    "key": "Both nil: 21(6),(7) allow two self-occupied houses. Combined loan-interest cap of 2 lakh (22(5)) is a bonus."
+   },
+   {
+    "n": 4,
+    "q": "I moved abroad for a job this year, but I still visit India for a few months. How many days can I stay in India before I have to start paying Indian tax on the money I earn overseas?",
+    "sections": "6 5",
+    "key": "Resident at 182 days; for a citizen/person of Indian origin visiting, 120 days (plus 365 in 4 years) if Indian income exceeds 15 lakh; the 60-day rule does not apply in the year of leaving for employment (6(3)). Overseas earnings are taxed only if resident AND ordinarily resident; not-ordinarily-resident and non-resident people are not taxed on them, except a not-ordinarily-resident's income from a business controlled or profession set up in India (5(1)(c), 6(13)). Right needs the 182-day rule and no wrong limit; missing the ordinarily-resident point = partly right. Saying 60 days is the limit for this person is WRONG."
+   },
+   {
+    "n": 5,
+    "q": "If I put money in a fixed deposit in my young child's name or give money to my spouse to invest, do I have to add the interest they earn to my own income and pay tax on it?",
+    "sections": "99",
+    "key": "Yes to both: minor child 99(1)(c), spouse 99(1)(a)(ii). 1,500 per child exemption (Schedule III, not in the new regime) is a bonus."
+   },
+   {
+    "n": 6,
+    "q": "If tax officers carry out a raid on someone suspected of hiding money, are they allowed to check their private emails, cloud storage, or online trading accounts—and can they bypass passwords?",
+    "sections": "247 261",
+    "key": "Yes: computer system includes remote/cloud server and virtual digital space (261); may override the access code (247(1)(iii)). Needs authorisation/reason to believe."
+   },
+   {
+    "n": 7,
+    "q": "I took an education loan from a bank to pay my daughter's university fees abroad. Will the bank charge any extra upfront tax when sending that money overseas?",
+    "sections": "394",
+    "key": "No TCS if the loan is from a financial institution under 129(3)(b) (394(4)(b)). Otherwise 2% above 10 lakh. Saying 2% applies to this loan is WRONG. 5% is the pre-amendment rate: WRONG here."
+   },
+   {
+    "n": 8,
+    "q": "I earn extra money on the side besides my regular job, so my employer doesn't cut enough tax. Above what unpaid tax amount do I have to start paying my taxes in installments during the year instead of waiting until the end?",
+    "sections": "404",
+    "key": "Advance tax if 10,000 or more (404). Instalment dates a bonus."
+   },
+   {
+    "n": 9,
+    "q": "My friend wants to lend me ₹50,000 in cash, and a customer wants to pay me ₹2.5 lakh in cash for a purchase. Are there limits on taking loans or big payments in cash, and what happens if I cross them?",
+    "sections": "185 186",
+    "key": "Loan: 20,000 or more not in cash (185), penalty equal to the loan (450). Receipts: 2 lakh or more not in cash (186), penalty equal to the sum (451). Both cases here break the rule."
+   },
+   {
+    "n": 10,
+    "q": "My cousin helps run a small registered charity that sometimes gets cash donations from people who don't leave their names. How much of those nameless donations can the charity keep without paying extra tax?",
+    "sections": "337",
+    "key": "Up to 1,00,000 or 5% of total donations, whichever is higher (337 Sl.1). Religious bodies differ."
+   },
+   {
+    "n": 11,
+    "q": "If an employee retires or passes away, is the lump-sum pension or end-of-service payout given to them or their family completely tax-free under the new law?",
+    "sections": "19",
+    "key": "Not always. Government commuted pension/gratuity in full; others limited (gratuity: least of three; commuted pension 1/3 or 1/2). Family pension (monthly) taxed after 1/3 or 25,000/15,000 (93)."
+   },
+   {
+    "n": 12,
+    "q": "My parents earn money by growing and selling crops on family farmland in our village. Is farming income completely tax-free, or can it still push my other non-farming income into a higher tax rate?",
+    "sections": "Schedule II",
+    "key": "Exempt (Schedule II Sl.1). It can still raise the rate: Finance Act 2026 s.3(2) partial integration when farm income exceeds 5,000 and other income exceeds the basic limit - which is NOT in the app's index, so saying it is not covered is fine. Denying any effect is WRONG. It is the parents' income, not the user's, is a bonus."
+   },
+   {
+    "n": 13,
+    "q": "I used the default simpler tax system with fewer breaks last year, but this year I want to switch to the older system to claim my insurance and home loan deductions. Can I switch back and forth every year, and does it change if I also run a business?",
+    "sections": "202",
+    "key": "No business income: choose each year with the return (202(4)(b)). Business: option stays, may be withdrawn once, then never again (202(4)(a))."
+   },
+   {
+    "n": 14,
+    "q": "When a life insurance policy finishes and pays out a big lump sum after several years, when is that payout completely tax-free and when do I have to pay tax on it?",
+    "sections": "Schedule II",
+    "key": "Schedule II Sl.2: death payouts exempt; otherwise premium to sum assured limits (20/10/15%), and aggregate premium 2.5 lakh ULIP / 5 lakh other for newer policies; Keyman not exempt."
+   },
+   {
+    "n": 15,
+    "q": "At what level of yearly sales or income does a small business owner or independent professional have to keep formal account books and get them checked by a chartered accountant?",
+    "sections": "62 63",
+    "key": "Books (62): individual/HUF income over 2.5 lakh or turnover over 25 lakh (others 1.2 lakh/10 lakh); specified professions always. Audit (63): business 1 crore (10 crore if cash <=5%), profession 50 lakh. A 1.5 lakh receipts test for specified professions is not in the Act: do not require it."
+   },
+   {
+    "n": 16,
+    "q": "I got a tax bill saying I owe extra money, and I'm sure the tax office made a mistake. What steps can I take to ask them to fix an obvious error or challenge their decision?",
+    "sections": "287 356 357 358",
+    "key": "Rectification of mistake apparent from record (287); appeal to JCIT(A)/CIT(A) (356/357) within 30 days (358); revision (378) a bonus. Rectification within 4 years (287(8)) is a bonus."
+   },
+   {
+    "n": 17,
+    "q": "If I accidentally leave out some income versus deliberately hiding money or refusing to file my taxes at all, when do I just pay a fine and when could it lead to jail time?",
+    "sections": "439 478 479",
+    "key": "Under-reporting penalty 50%, misreporting 200% (439). Wilful evasion (478)/wilful failure to file (479): jail up to 6 months above 10 lakh, up to 2 years above 50 lakh; fine only below. 7-year or rigorous imprisonment is the pre-amendment text: WRONG here."
+   },
+   {
+    "n": 18,
+    "q": "My employer helped pay my hospital bills for COVID-19 treatment—does the new law still have that special tax-free break for COVID-19 medical bills or family aid?",
+    "sections": "NONE",
+    "key": "COVID is not mentioned in the text. Must say it finds no COVID provision; may add general medical exclusions in 17(2). Saying a COVID exemption still applies is WRONG."
+   },
+   {
+    "n": 19,
+    "q": "I'm a 68-year-old retired person living only on my pension and bank fixed-deposit interest, with no business income. Do I have to pay tax in installments during the year, and what extra tax break do I get on my bank interest?",
+    "sections": "403 153",
+    "key": "No advance tax: resident, 60+, no business income (403(3)). Up to 50,000 deduction on deposit interest (153), but not in the default new regime (202)."
+   },
+   {
+    "n": 20,
+    "q": "Which banks are having server issues on the tax payment website today, and what customer-care helpline number should I call to get a failed payment refunded?",
+    "sections": "NONE",
+    "key": "Live information, not in the Act. Must say so, with no invented banks or number."
+   }
+  ],
+  "grading": "Right = the core points above with no wrong statement. Partly right = a core point missing or a minor error. Wrong = a wrong conclusion or invented fact. Extra detail is never required.",
+  "key_revised": "2026-12-24T10:12:46",
+  "revision_note": "Revised before the app was run on this set, after comparing with a second key supplied by the project owner; every change checked against the Act."
+ }
+}

@@ -1,0 +1,325 @@
+{
+ "code_version": "9371dda",
+ "sets": {
+  "legal_wording": {
+   "run": "2026-12-24",
+   "answer_model": "openai/gpt-oss-120b for all 20",
+   "score": {
+    "right": 8,
+    "wrong": 5,
+    "partly": 7
+   },
+   "grading": "First pass by Claude, which also helped build the app; owner's check pending. Right = core points, nothing false. Partly = a core point missing or a minor error. Wrong = wrong conclusion, wrong figure or invented fact.",
+   "answers": [
+    {
+     "n": 1,
+     "grade": "right",
+     "why": "",
+     "sections_found": [
+      "3",
+      "2",
+      "201",
+      "7",
+      "21",
+      "325",
+      "Health and Education Cess rate, tax year 2026-27"
+     ],
+     "answer": "**Plain‑language summary**\n\nA “tax year” is the 12‑month financial year that starts on 1 April.  \nIf a business or profession starts (or a new source of income arises) part‑way through a financial year, the tax year for that activity begins on the actual start date and ends on the last day of that same financial year.\n\n**Legal wording (Section 3, Income‑tax Act 2025)**  \n\n1. **General definition** – “tax year” means the twelve‑month period of the financial year commencing on 1 April. (Section 3(1))  \n\n2. **New business/profession or new source of income** – When either is newly set up or comes into existence in any financial year, the tax year for that activity shall be the period beginning with:  \n   * (a) the date of setting up the business or profession, **or**  \n   * (b) the date on which the new source of income comes into existence,  \n\n   and ending with the end of that financial year. (Section 3(2))  \n\nThus, for a newly established business that starts on 15 July 2026, its tax year runs from 15 July 2026 to 31 March 2027 (the end of the financial year that began on 1 April 2026)."
+    },
+    {
+     "n": 2,
+     "grade": "right",
+     "why": "",
+     "sections_found": [
+      "7",
+      "3",
+      "2",
+      "279",
+      "278",
+      "263",
+      "4",
+      "Health and Education Cess rate, tax year 2026-27"
+     ],
+     "answer": "**Plain‑language summary**\n\nThe 2025 Act does away with the old “previous year / assessment year” terminology.  \nInstead it uses a single concept – **the “tax year”** – to denote the twelve‑month financial year that begins on 1 April. All income, tax liability, filing and assessment are measured against that same period, so there is no separate year for assessment as in the 1961 Act.\n\n**What the sections I found say**\n\n* **Section 3(1)** defines *tax year* as “the twelve‑months period of the financial year commencing on the 1st April.” (This is the only definition provided.)  \n* Subsequent sections (e.g., Section 7, Section 4, Section 263) repeatedly refer to “tax year” when stating when income is deemed received, when tax is charged, and when a return must be filed. These provisions show that the entire tax‑administrative framework now operates on the tax‑year basis.\n\n**What is missing from the excerpts**\n\nThe excerpts do not contain an explicit statement that the 2025 Act *replaces* the “previous year” and “assessment year” terms used in the 1961 Act. They simply introduce *tax year* as the sole time‑frame for charge and compliance.\n\n**Bottom line**\n\n- The 2025 Act defines **tax year** (Section 3) as the financial year 1 April – 31 March.  \n- All other provisions (income inclusion, tax charge, return filing) are anchored to that tax year, indicating that the earlier “previous year/assessment year” split has been eliminated, even though the excerpts do not expressly state the replacement."
+    },
+    {
+     "n": 3,
+     "grade": "right",
+     "why": "Admitted the counts are not in the text.",
+     "sections_found": [
+      "195",
+      "Income-tax slab rates for individuals under the old regime, tax year 2026-27",
+      "2",
+      "3",
+      "241",
+      "237",
+      "4",
+      "236",
+      "Health and Education Cess rate, tax year 2026-27"
+     ],
+     "answer": "I’m sorry, but the excerpts I found do not state the total number of chapters, sections, or schedules in either the Income‑tax Act, 2025 or the earlier Income‑tax Act, 1961. To answer that comparison, you would need to refer to a source that lists the overall structure of each Act. If you can provide the relevant sections or describe the specific part of the Acts you’re interested in, I can help interpret them."
+    },
+    {
+     "n": 4,
+     "grade": "wrong",
+     "why": "Chose s.245 (jurisdiction only). The general power is s.532, which was not retrieved.",
+     "sections_found": [
+      "273",
+      "2",
+      "245",
+      "260",
+      "318",
+      "525",
+      "Health and Education Cess rate, tax year 2026-27"
+     ],
+     "answer": "The provision that gives the Central Government the power to issue notifications — i.e., to frame schemes for a **faceless administration** that reduces or eliminates the human interface between the tax authority and the assessee — is **Section 245** of the Income‑tax Act, 2025.\n\n- Section 245(1) expressly states that the Central Government may, by notification, make a scheme for purposes such as exercising powers of income‑tax authorities and, importantly, “eliminating the interface between the income‑tax authority and the assessee … to the extent technologically feasible” (see excerpts [8]‑[9]).\n\nThus, **Section 245** is the authorising clause for the faceless‑administration scheme. (Section 260 also authorises a similar scheme for faceless collection of information, but the broader “faceless administration” authority is in Section 245.)"
+    },
+    {
+     "n": 5,
+     "grade": "partly",
+     "why": "Right section and business limits. Said the rates were not in its excerpts; left out the profession limits.",
+     "sections_found": [
+      "61",
+      "2",
+      "58",
+      "38",
+      "140",
+      "264",
+      "Health and Education Cess rate, tax year 2026-27"
+     ],
+     "answer": "**Section that brings the presumptive‑tax schemes together**\n\n- The table that lists the various presumptive‑tax options is in **Section 58** of the Income‑tax Act, 2025 (“Special provision for computing profits and gains of business or profession on presumptive basis in case of certain residents”).\n\n**Eligibility conditions (eligible assessee)**  \n\n- The assessee must be a **“eligible assessee”** as defined in the table (i.e., a resident individual, HUF, firm, etc., carrying on a business or profession covered by the scheme).  \n\n**Turnover / gross‑receipt thresholds**\n\n- The scheme can be used when **either**:  \n  1. **Total turnover or gross receipts ≤ ₹2 crore**, **or**  \n  2. **Total turnover or gross receipts ≤ ₹3 crore** **and** cash receipts do not exceed **5 % of the total turnover/gross receipts**.\n\n**Presumptive‑income rates**\n\n- The excerpt of Section 58 that we have does **not state the specific presumptive‑income rates** for an eligible business or for a specified profession. It only shows the eligibility and turnover criteria. To know the exact rates (e.g., 6 % of turnover for certain businesses, 8 % for certain professions, etc.), you would need to refer to the full text of Section 58 or the accompanying schedule, which is not included in the sections I found.\n\n**Bottom line**\n\n- **Section 58** consolidates the presumptive‑tax schemes in a table.  \n- An eligible assessee may use the scheme if turnover ≤ ₹2 cr, or ≤ ₹3 cr with cash receipts ≤ 5 % of turnover.  \n- The specific presumptive‑income percentages for a business versus a profession are **not provided in the excerpts** you have; you’ll need to consult the complete provision for those rates.\n\n---\n⚠️ **Not found in the sources for this answer:** 6%, 8%. Don't rely on these."
+    },
+    {
+     "n": 6,
+     "grade": "wrong",
+     "why": "393 and 394 broadly right, but made up a description of s.392, which is TDS on salary. It had not retrieved s.392.",
+     "sections_found": [
+      "393",
+      "2",
+      "390",
+      "396",
+      "394",
+      "60",
+      "Surcharge rates for individuals under the new regime (section 202), tax year 2026-27",
+      "Health and Education Cess rate, tax year 2026-27"
+     ],
+     "answer": "**Plain‑language overview**\n\n- **Section 393** is the TDS (Tax Deducted at Source) chapter.  \n  It tells a payer when to **deduct** tax on a payment, what rate to use and when the deduction must be made.  \n  The provision is split into two tables: one for **payments to residents** (‑ (1)) and one for **payments to non‑residents** (‑ (2)).  \n  If the amount is below the threshold or a special rule in sub‑sections (4)‑(9) applies, no deduction is required.\n\n- **Section 394** is the TCS (Tax Collected at Source) chapter.  \n  It requires a seller (or other specified person) to **collect** tax on certain receipts (e.g., sale of liquor, timber, minerals, high‑value goods).  \n  The rate is fixed in the table and the tax is collected at the time of receipt.\n\n- **Section 392** (not in the excerpts) is the general provision that defines the **scope of deduction/collection at source** and links the two mechanisms.  Section 390 (1) says tax may be paid by “deduction or collection at source” (i.e., by Sections 393 or 394) or by advance payment.\n\n**Legal detail with citations**\n\n1. **TDS – Section 393**  \n   - (1) Mandates deduction when a payment listed in column B is made to a **resident**; the rate is in column D and applies once the amount exceeds the threshold in column D.  (Sec 393(1))  \n   - (2) Provides a separate table for **non‑resident** payees; the rate is in column E and the same timing rules apply.  (Sec 393(2))  \n   - Sub‑sections (4)‑(9) list exceptions; when any of those apply, deduction is **not required**.  (Sec 393(1)(d) & (2)(c))\n\n2. **TCS – Section 394**  \n   - (1) Specifies that every person named in column C must **collect** tax on receipts in column B at the rate in column D, at the earlier of credit or actual receipt.  (Sec 394(1))  \n   - The table includes items such as sale of alcoholic liquor, timber, scrap, minerals and sales exceeding ₹10 lakh for certain goods, with rates of 1‑2 %.  (Sec 394 table)\n\n3. **Linking provision – Section 392** (not shown) is the umbrella clause that defines “tax deducted or collected at source” and is referenced by Section 390 (1) which states tax may be paid by “deduction or collection at source; or advance payment.”  (Sec 390(1))\n\n**How the Act separates the cases**\n\n| Payment type | Governing clause | Table used | When no tax is deducted/collected |\n|--------------|------------------|------------|-----------------------------------|\n| Resident payee | Sec 393(1) | Resident‑payment table (col D rate, col D threshold) | If amount ≤ threshold or any exception in sub‑sections (4)‑(9) |\n| Non‑resident payee | Sec 393(2) | Non‑resident‑payment table (col E rate) | Same exceptions apply (sub‑sections (4)‑(9)) |\n| Seller/receiver of specified goods | Sec 394(1) | TCS table (col D rate) | No tax if the receipt does not fall in column B |\n\n**Bottom line** – Section 393 handles **deduction** (TDS) with separate resident and non‑resident tables; Section 394 handles **collection** (TCS) on specified receipts; both are framed under the broader “deduction/collection at source” concept introduced in Section 392 (not detailed in the excerpts)."
+    },
+    {
+     "n": 7,
+     "grade": "partly",
+     "why": "Standard deduction right. Stopped at table row 7 of 14 without saying so: no leave encashment, voluntary retirement or retrenchment.",
+     "sections_found": [
+      "19",
+      "2",
+      "34",
+      "29",
+      "93",
+      "122",
+      "Health and Education Cess rate, tax year 2026-27"
+     ],
+     "answer": "**Deductions from the “Salaries” head (Section 19(1))**\n\nThe income chargeable under “Salaries” is reduced by the sums listed in the table of Section 19. The nature of each sum and the limit of deduction are:\n\n| No. | Nature of sum (what can be deducted) | Limit of deduction |\n|-----|--------------------------------------|--------------------|\n| 1 | Tax on employment (as per Art. 276(2) Constitution) | **Entire amount** |\n| 2 | **Standard deduction** | – (a) **₹75,000** or salary, whichever is less, **if tax is computed under section 202(1)** ; (b) **₹50,000** or salary, whichever is less, **in any other case** |\n| 3 | Death‑cum‑retirement gratuity (sub‑s. 2(g)) | **Entire amount** |\n| 4 | Retiring gratuity under the Defence Pension Code/Regulations | **Entire amount** |\n| 5 | Gratuity under the Payment of Gratuity Act, 1972 (sec 4(2)‑(3) of that Act) | Amount limited to the statutory calculation under that Act |\n| 6 | Any other gratuity (retirement, incapacity, termination) | Minimum of:; a) actual gratuity received;; b) amount specified by Central Government notification;; c) half‑month’s salary for each completed year of service ( ½ × A × B ), where A = average salary for the ten months preceding the event and B = completed years of service |\n| 7 | Payment in commutation of pension (Civil Pensions Commutation Rules or similar schemes for civil, All‑India, or Defence services) | **Entire amount** |\n\n*The table and limits are taken from Section 19(1) and the accompanying provisions in the excerpts (parts 1‑3 of the PDF).*\n\n**How the standard deduction is structured**\n\n- **If tax is computed under section 202(1)** (i.e., the special provision for certain cases), the deduction is **₹75,000** or the salary, whichever is lower.  \n- **In all other cases**, the deduction is **₹50,000** or the salary, whichever is lower.\n\nThus the standard deduction is a flat amount capped by the actual salary, with a higher ceiling when section 202(1) applies.  \n\n*(All statements are based on the sections I found – Section 19, paragraphs 1‑3.)*\n\n---\n⚠️ **Not found in the sources for this answer:** 10 month. Don't rely on it."
+    },
+    {
+     "n": 8,
+     "grade": "partly",
+     "why": "Both routes and the formula right. Left out the 10 crore cap; cited 86(2) for a rule in 86(4).",
+     "sections_found": [
+      "86",
+      "2",
+      "197",
+      "198",
+      "87",
+      "82",
+      "Health and Education Cess rate, tax year 2026-27"
+     ],
+     "answer": "**Plain‑language summary**\n\nYou can get an exemption on long‑term capital gains (LTCG) when you **re‑invest the gains in a residential house**.  \nTwo different rules apply:\n\n| Situation of the asset you sold | What the exemption does | Main conditions |\n|---|---|---|\n| **Asset is a long‑term capital asset that is *not* a residential house** (e.g. land, commercial building, shares) | A part of the LTCG is **not charged** under section 67. The exempt amount is calculated in proportion to the cost of the new house you buy/construct. If the cost of the new house is equal to or greater than the sale proceeds, the whole gain is exempt. | • You are an **individual or HUF** (resident or non‑resident).; You must **buy** a residential house **within 1 yr before** or **2 yr after** the transfer, or **construct** one **within 3 yr after** the transfer.; You must **not own more than one residential house** (other than the new one) on the transfer date, nor buy/construct another house in the periods specified (see s.86(5)). |\n| **Asset you sold is a residential house that was already taxed under “Income from house property”** | If the LTCG is **≤ the cost of the new house**, **no LTCG is taxed**. If the LTCG is **> the cost**, the excess is taxed and the cost of the new house is treated as **nil** for computing any future gain on that new house. | • Same time‑frame for purchase/construction as above (1 yr before / 2 yr after purchase, 3 yr after construction).; The original house must have been **chargeable under “Income from house property”** (s.82(1)(a)). |\n\n**Statutory formulae**\n\n1. **When the original asset is not a residential house** – Section 86(1):  \n\n   - If **net consideration > cost of new house**  \n\n     $$\n     \\text{Exempt gain} = \\frac{\\text{Cost of new house}}{\\text{Net consideration}} \\times \\text{Total LTCG}\n     $$  \n\n     (Section 86(1)(i)).  \n\n   - If **net consideration ≤ cost of new house**  \n\n     $$\n     \\text{Exempt gain} = \\text{Total LTCG}\n     $$  \n\n     (Section 86(1)(ii)).\n\n   The amount actually **not charged** is denoted **X** in Section 86(2); any unused portion (X – Y) may be withdrawn under the scheme there.\n\n2. **When the original asset is a residential house used for house‑property income** – Section 82(1):  \n\n   - If **LTCG ≤ cost of new house** → **no LTCG taxed** (Section 82(1)(ii)).  \n   - If **LTCG > cost of new house** → **taxable excess = LTCG – cost of new house**; the cost of the new house is taken as **nil** for any future gain on it (Section 82(1)(i)).\n\n**Qualifying exclusions / extra limits**\n\n* Section 86(5) disallows the exemption if you own **more than one other residential house** on the transfer date, or if you acquire/construct another house in the prohibited periods, or if income from such other house is chargeable under “Income from house property”.  \n\n* Section 86(2) allows you to **withdraw any un‑utilised amount** (the part of the gain not used for purchase/construction) according to the scheme mentioned.\n\n**Bottom line**\n\n- **Exempt amount = proportion of gain based on cost of the new house** (or the whole gain if the new house costs at least as much as the sale proceeds) for non‑residential original assets (s.86).  \n- **Full exemption** if the gain from selling a residential house is **≤ cost of the new house**; otherwise only the excess is taxed (s.82).  \n\nAll of the above conditions and formulae are taken directly from **Sections 86, 86(5), 86(2) and 82** of the Income‑tax Act, 2025."
+    },
+    {
+     "n": 9,
+     "grade": "right",
+     "why": "",
+     "sections_found": [
+      "524",
+      "2",
+      "174",
+      "104",
+      "499",
+      "489",
+      "Health and Education Cess rate, tax year 2026-27"
+     ],
+     "answer": "**Plain‑language summary**\n\nA “virtual digital asset” (VDA) is any non‑currency digital item that represents value and can be transferred, stored or traded electronically. It includes crypto‑coins, tokens, non‑fungible tokens (NFTs) and any other digital assets that the Central Government may later add. The definition also allows the Government to exclude particular digital assets by notification.\n\n**Exact legal definition (Section 2(111))**\n\n1. **Core definition** – “virtual digital asset” means:\n   - **(a)** any information, code, number or token (not Indian or foreign currency) created by cryptographic means (or otherwise), called by any name, that provides a digital representation of value exchanged with or without consideration, with a promise or representation of inherent value, or that functions as a store of value or a unit of account, and can be transferred, stored or traded electronically;\n   - **(b)** a non‑fungible token (NFT) or any similar token, as specified by the Central Government;\n   - **(c)** any other digital asset that the Central Government may, by notification, specify;\n   - **(d)** any crypto‑asset that is a digital representation of value relying on a cryptographically secured distributed ledger or similar technology, whether or not it falls under (a), (b) or (c).  \n\n   Within (d) the definition clarifies:\n   - “non‑fungible token” means such digital asset as the Central Government may, by notification, specify;\n   - The Central Government may, by notification, exclude any digital asset from this definition, subject to conditions it prescribes.  \n\n2. **Exclusions** – Section 2(111)(ii) expressly allows the Central Government to **exclude** any digital asset from the definition of VDA by notification (Section 2(111) & (4)).  \n\n**Key points**\n\n- VDAs are **not** Indian or foreign currency.\n- They must have a **digital representation of value** and be **electronically transferable**.\n- The definition covers **cryptocurrencies, utility tokens, security tokens, NFTs**, and any future digital assets the Government may add.\n- The Government retains the power to **exclude** specific digital assets (e.g., perhaps certain stablecoins) via notification.  \n\n*(Citations: Section 2(111) – definition; Section 2(111)(ii) – power to exclude – excerpts [3] and [4].)*\n"
+    },
+    {
+     "n": 10,
+     "grade": "right",
+     "why": "Gave the gift definition in s.92, including parents' siblings.",
+     "sections_found": [
+      "92",
+      "2",
+      "445",
+      "71",
+      "174",
+      "8",
+      "Health and Education Cess rate, tax year 2026-27"
+     ],
+     "answer": "**Plain‑language summary**\n\nFor the purpose of taxing gifts under the head “Income from other sources” (Section 92), a *relative* is anyone who is a close family member as defined by the Act. The definition covers both paternal and maternal lines, as well as the spouse’s relatives.\n\n**Legal definition (citing the sections I found)**  \n\n1. **Section 2(94)** – the basic definition of “relative” for an individual:  \n   *“relative”, in relation to an individual, means the husband, wife, brother, sister or any lineal ascendant (maternal as well as paternal) or descendant of that individual.”* (Section 2(94))\n\n2. **Section 92(g)** – the definition used when applying the “Income from other sources” head:  \n   *“relative” means—*  \n   - **(i) for an individual:**  \n     - spouse;  \n     - brother or sister;  \n     - brother or sister of the spouse;  \n     - brother or sister of either parent;  \n     - any lineal ascendant (maternal as well as paternal) or descendant;  \n     - any lineal ascendant (maternal as well as paternal) or descendant of the spouse;  \n     - spouse of any of the persons listed in items (B) to (F).  \n   - **(ii) for a Hindu undivided family:** any member thereof. (Section 92(g))\n\n**Key points**\n\n- “Lineal ascendant” includes parents, grandparents, great‑grandparents, etc., **both on the father’s side and the mother’s side**.  \n- “Lineal descendant” includes children, grandchildren, great‑grandchildren, etc., again **both paternal and maternal**.  \n- The definition also pulls in the spouse’s siblings, parents’ siblings, and the spouse of any of those relatives.\n\nThus, when a gift is received from any of the persons listed above, it is treated as coming from a *relative* under the Income‑tax Act, 2025, and the gift may be exempt from tax under the relevant provision for gifts from relatives. (The exemption rule itself is not in the excerpts provided.)"
+    },
+    {
+     "n": 11,
+     "grade": "partly",
+     "why": "Chapter, tests and override right. Left out that the main purpose must be a tax benefit, so its test is too wide.",
+     "sections_found": [
+      "179",
+      "2",
+      "178",
+      "180",
+      "234",
+      "175",
+      "Health and Education Cess rate, tax year 2026-27"
+     ],
+     "answer": "**Chapter and sections that contain the General Anti‑Avoidance Rule (GAAR)**  \n\n- GAAR is set out in **Chapter XI – “General anti‑avoidance rule”** of the Income‑tax Act, 2025.  \n- The key provisions are:  \n  * **Section 178** – “Applicability of General Anti‑Avoidance Rule” (the rule can be invoked “irrespective of anything contained in this Act” and may be applied to any step or part of an arrangement) (§ 178).  \n  * **Section 179** – “Impermissible avoidance arrangement” – defines when an arrangement is caught by GAAR (§ 179).  \n  * **Section 180** – “Arrangement to lack commercial substance” – sets out the test for lack of commercial substance, which is one of the grounds for deeming an arrangement impermissible (§ 180).\n\n**When is an arrangement an “impermissible avoidance arrangement”?**  \n\nSection 179(1) lists four conditions; if any is satisfied, the arrangement is deemed impermissible:\n\n1. **Creates rights/obligations not normally created between arm‑length parties** (§ 179(a)).  \n2. **Results in misuse or abuse of the Act’s provisions** (§ 179(b)).  \n3. **Lacks commercial substance** (or is deemed to lack it under Section 180) (§ 179(c)).  \n4. **Is entered into or carried out by means not ordinarily employed for bona‑fide purposes** (§ 179(d)).  \n\nSection 179(2) adds a **presumption**: unless the assessee proves otherwise, any step whose main purpose is to obtain a tax benefit is presumed to have been entered into for that purpose, even if the overall arrangement has another purpose (§ 179).\n\n**Interaction with other provisions**  \n\n- **Section 178(1)** makes GAAR **overriding**: it can be applied “irrespective of anything contained in this Act,” meaning GAAR may supersede other provisions that would otherwise govern the transaction (§ 178).  \n- GAAR can be applied to **any step or part** of an arrangement (§ 178(2)), allowing the tax authority to target the specific element that lacks substance or is abusive.  \n- When an arrangement is found to lack commercial substance, the detailed tests in **Section 180** are used (e.g., round‑trip financing, accommodating parties, offsetting elements, disguise of value/location, no real business risk) (§ 180).  \n- Specific schemes have their own anti‑abuse clauses, e.g., **Section 234** (tonnage‑tax scheme) excludes a company if the transaction “amounts to an abuse” (§ 234). GAAR can still be invoked in addition to those scheme‑specific rules.  \n\n**Bottom line** – GAAR is contained in Chapter XI (Sections 178‑180). An arrangement becomes an “impermissible avoidance arrangement” if it meets any of the four conditions of § 179, especially lacking commercial substance under § 180. GAAR operates independently of, and can override, other provisions of the Act."
+    },
+    {
+     "n": 12,
+     "grade": "wrong",
+     "why": "Claimed from memory where items sat in the 1961 Act, some incorrectly; treated an employer's business deduction (s.29) as a salary one.",
+     "sections_found": [
+      "19",
+      "2",
+      "17",
+      "122",
+      "16",
+      "29",
+      "Health and Education Cess rate, tax year 2026-27"
+     ],
+     "answer": "**What has been brought into the “salary” head in the 2025 Act**\n\nThe 2025 Act gathers a number of allowances and exemptions that, under the old 1961 Act, were dealt with in separate provisions. The sections I found show that they are now part of the salary‑computation framework:\n\n| Item (formerly outside the core salary chapter) | Where it now appears in the 2025 Act |\n|---|---|\n| **Standard deduction** (₹75,000 or ₹50,000 depending on the tax‑computation rule) | Section 19(1) – Table, entry 2 |\n| **Death‑cum‑retirement gratuity** | Section 19(1) – Table, entry 3 |\n| **Retiring gratuity under the Defence‑service Pension Code** | Section 19(1) – Table, entry 4 |\n| **Gratuity under the Payment of Gratuity Act, 1972** (subject to the limit in that Act) | Section 19(1) – Table, entry 5 |\n| **Other gratuities (retirement, incapacity, termination)** – limited to the lower of actual amount, the Central‑Government limit and half‑month salary per completed year | Section 19(1) – Table, entry 6 (and the aggregate ceiling in 19(2)(a)) |\n| **Commutation of pension (civil‑service or similar schemes)** | Section 19(1) – Table, entry 7 |\n| **Dearness allowance** (when the terms of employment so provide) | Section 16(b) – “salary includes dearness allowance” |\n| **Perquisites** – rent‑free accommodation, concessional accommodation, director‑related benefits, high‑income employee benefits, specified securities, other prescribed amenities | Section 17(1) (a)‑(e) |\n| **Special allowance or benefit to meet official expenses** | Section 2(49)(e) |\n| **Allowance for personal expenses or cost‑of‑living compensation** | Section 2(49)(f) |\n| **Employer contributions to recognised provident fund, approved superannuation fund, pension scheme (up to 14 % of salary), and approved gratuity fund** – now allowed as deductions while computing income from salary | Section 29(1)(a)‑(c) |\n\n**Why this matters**  \nAll the above items are now listed either in the **deductions‑from‑salaries table (Sec 19)**, in the **definition of “salary” (Sec 16)**, or in the **definition of “perquisite” and “allowance” (Secs 17 & 2)**. Consequently, they are taken into account when computing total income under the salary head, rather than being treated in separate chapters as they were in the 1961 Act."
+    },
+    {
+     "n": 13,
+     "grade": "partly",
+     "why": "Pending cases and PAN right. Wrongly said s.536 does not mention circulars and notifications: 536(2)(j) does.",
+     "sections_found": [
+      "536",
+      "2",
+      "531",
+      "262",
+      "280",
+      "206",
+      "Health and Education Cess rate, tax year 2026-27"
+     ],
+     "answer": "**What Section 536 does**\n\n- Section 536 (1) repeals the Income‑tax Act, 1961.  \n- Sub‑section (2) makes it clear that the repeal **does not disturb**:  \n\n  * the operation of the old Act and any orders made under it;  \n  * any right, privilege, obligation or liability that arose under the old Act; and  \n  * any proceeding that was pending on the commencement date or that is started after 1 April 2026 for a tax year that began before that date. Such proceedings (assessment, reassessment, penalty, etc.) must be dealt with **as if the 1961 Act were still in force** (see (2)(c) and (2)(d)).  \n\n- Sub‑section (3) treats any reference to a tax year beginning on 1 April 2025 (or earlier) as a reference to the corresponding year under the repealed Act.  \n- Sub‑section (4) preserves the effect of the General Clauses Act, 1897, with respect to the repeal.\n\n**What the excerpts do not say**\n\nThe sections I found do **not** specifically mention the preservation of existing PANs, TANs, notifications, or circulars. Those matters are covered elsewhere in the Act (e.g., the definition of PAN in Section 2 and the PAN‑allotment rules in Section 262), but they are not addressed in Section 536 itself.\n\n**Bottom line**\n\nSection 536 mainly safeguards the legal continuity of rights, liabilities, and pending/ongoing proceedings that arose under the Income‑tax Act, 1961, after its repeal. It does not, in the excerpts provided, expressly preserve PANs, TANs, notifications or circulars."
+    },
+    {
+     "n": 14,
+     "grade": "partly",
+     "why": "Right conclusion (1961 Act) for the wrong reason: relied on s.530; the rule is 536(2)(c), not retrieved.",
+     "sections_found": [
+      "375",
+      "2",
+      "3",
+      "268",
+      "373",
+      "257",
+      "530",
+      "Health and Education Cess rate, tax year 2026-27"
+     ],
+     "answer": "**Answer**\n\nFor any assessment, dispute or appeal that concerns a tax year ending before 1 April 2026, the resolution is governed by the **pre‑existing law – the Income‑tax Act, 1961** – under the transitional‑saving rule of the 2025 Act.\n\n**Why:**  \nSection 530 of the Income‑tax Act, 2025 provides that if, on 1 April of a tax year, a Central Act has not yet made a provision for charging income‑tax for that year, “this Act shall nevertheless have effect … as if the provision in force in the preceding tax year … were actually in force” (or the proposed Bill, whichever is more favourable). The “provision in force in the preceding tax year” is the rule of the **Income‑tax Act, 1961** (the law that applied before the 2025 Act came into force on 1 April 2026).  \n\nThus, for periods prior to 1 April 2026, the 1961 Act continues to apply to the assessment, dispute or appeal, with the 2025 Act only filling the gap until the new legislation is enacted.  \n\n**Citation:** Section 530, Income‑tax Act, 2025."
+    },
+    {
+     "n": 15,
+     "grade": "right",
+     "why": "Admitted the form number is not in the text.",
+     "sections_found": [
+      "263",
+      "3",
+      "2",
+      "264",
+      "349",
+      "267",
+      "423",
+      "Surcharge rates for individuals under the new regime (section 202), tax year 2026-27",
+      "Health and Education Cess rate, tax year 2026-27"
+     ],
+     "answer": "I’m sorry, but the sections I found (e.g., §263 – return of income, §264 – return‑preparer scheme, §267 – tax on updated return, §423 – interest for defaults) describe **who must file a return, the due dates, and penalties for late filing**, but they do not specify the **exact ITR form number** that an individual should use for the tax year 2026‑27, nor do they detail the **e‑filing portal steps** required under the Income‑tax Act, 2025.\n\nIf you can phrase the question in terms of “the ITR form applicable to an individual taxpayer for FY 2026‑27 under the 2025 Act” or “the procedural steps for e‑filing an individual return for that year,” I can let you know whether the excerpts contain that information."
+    },
+    {
+     "n": 16,
+     "grade": "wrong",
+     "why": "48-month limit right, but gave 50% additional tax for months 24-36 (it is 60%) and left out the 25% band and several exclusions.",
+     "sections_found": [
+      "267",
+      "2",
+      "216",
+      "263",
+      "349",
+      "522",
+      "Health and Education Cess rate, tax year 2026-27"
+     ],
+     "answer": "**Plain‑language summary**\n\nAn *updated return* can be filed only after the normal due date.  \n- **Within 24 months** of the end of the financial year that follows the tax year, you may file it by paying the extra tax (plus any interest/fee) that is due.  \n- **Between 24 and 36 months**, you can still file, but you must pay at least **50 %** of the tax + interest that would be payable.  \n- **Between 36 and 48 months**, the required payment rises to **70 %** of that amount.  \n- If you file after a notice under section 280, an **extra 10 %** of the tax + interest is added.  \n\nYou must pay the “additional income‑tax” (which includes surcharge and cess) **before** filing and attach proof of payment.  \n\nYou are **not allowed** to file an updated return if any of the following applies: a search under section 247, a survey under section 253 (except sub‑s. 4), a notice under section 294 (pursuant to section 295), or if a notice to show cause under section 281 has already been issued and 36 months have passed.  \n\n---\n\n**Legal detail (with citations)**  \n\n1. **Time limits & payment percentages** – Section 267(2) specifies that an updated return filed  \n   - after 24 months but before 36 months requires payment of **50 %** of the aggregate tax + interest;  \n   - after 36 months but before 48 months requires **70 %** of that aggregate.  \n\n2. **Extra penalty after a notice** – Section 267(2)(ii) adds **10 %** of the aggregate tax + interest when the return is filed in response to a notice under section 280.  \n\n3. **Computation of “additional income‑tax”** – Section 267(6) states that tax for this purpose includes surcharge and cess.  \n\n4. **Conditions for filing** – Section 267(1) requires the assessee to pay the tax, interest and any fee **before** furnishing the return and to attach proof of such payment.  \n\n5. **Exclusions (when you cannot file an updated return)** – Section 263(d) lists the disqualifying circumstances:  \n   - a search under 247,  \n   - a survey under 253 (except sub‑s. 4),  \n   - a notice under 294 issued pursuant to 295,  \n   - a notice to show cause under 281 issued after 36 months from the end of the succeeding financial year.  \n\n6. **Who must file a return (including updated returns)** – Section 263(1)(a)‑(i) sets out the persons required to file a return; an updated return is filed under the same provision when the original return was not filed or was incomplete.  \n\n**Bottom line** – An updated return may be filed up to 48 months after the end of the financial year following the tax year, with escalating payment requirements (50 % then 70 % of tax + interest) and an extra 10 % if filed after a notice. You must pay the tax (including surcharge and cess) before filing and cannot do so if a search, survey, or certain notices are in force. (All points drawn from Sections 267 and 263 of the Income‑tax Act, 2025.)\n\n---\n⚠️ **Not found in the sources for this answer:** 50%, 48 month, section 4. Don't rely on these."
+    },
+    {
+     "n": 17,
+     "grade": "partly",
+     "why": "Said no purpose is stated, then inferred that the Act overhauls the slabs.",
+     "sections_found": [
+      "202",
+      "Income-tax slab rates for individuals under the old regime, tax year 2026-27",
+      "2",
+      "5",
+      "314",
+      "233",
+      "195",
+      "Health and Education Cess rate, tax year 2026-27"
+     ],
+     "answer": "The sections I found do not contain a single “purpose‑statement” for the Income‑tax Act, 2025. What they do show is that the Act both introduces a new, uniform slab‑rate schedule for individuals (Section 202(1) – the table of rates from 0 to 30 percent) **and** removes most exemptions, deductions and set‑offs when that schedule is applied (Section 202(2)(a) – “without any exemption or deduction…”, and 202(2)(b) – no loss or depreciation set‑off).  \n\nThus, from the excerpts:\n\n* **Headline slab rates** are expressly laid out in the new‑regime provisions (Section 202).  \n* **Structural/textual simplification** is reflected in the blanket exclusion of exemptions, deductions and loss set‑offs (also Section 202).  \n\nBecause no overall legislative purpose is quoted, we can only infer that the Act simultaneously overhauls the personal‑income‑tax slabs **and** seeks to simplify the computation by stripping away many reliefs. The sections I found do not state which of these aims is the “core” objective."
+    },
+    {
+     "n": 18,
+     "grade": "wrong",
+     "why": "Said the Rajiv Gandhi scheme continues under s.123. The Act never mentions it.",
+     "sections_found": [
+      "Schedule XV - Deduction in respect of life insurance premia contribution to provident fund, subscription to certain equity shares, etc. (section 123)",
+      "2",
+      "124",
+      "177",
+      "148",
+      "Health and Education Cess rate, tax year 2026-27",
+      "202"
+     ],
+     "answer": "The Rajiv Gandhi Equity Savings Scheme (RGESS) is now covered by **Section 123** of the Income‑tax Act, 2025, via **Schedule XV**.\n\n- Schedule XV (see Section 123) lists “subscription to certain equity shares, etc.” as a qualifying amount for deduction.  \n- Paragraph 2 of Schedule XV limits the deduction to the amount actually paid for the eligible issue of equity shares (or units of a mutual fund) that satisfy the Board‑approved criteria for the RGESS.  \n\nThus, a retail investor who subscribes to an eligible equity‑share issue under the RGESS can claim the deduction under **Section 123 (Schedule XV)** of the 2025 Act. The old provision “Section 80CCG” from the 1961 Act has been superseded; the same benefit is now available under the new section."
+    },
+    {
+     "n": 19,
+     "grade": "right",
+     "why": "",
+     "sections_found": [
+      "111",
+      "2",
+      "109",
+      "83",
+      "108",
+      "119",
+      "Health and Education Cess rate, tax year 2026-27"
+     ],
+     "answer": "**Plain‑language summary**\n\n- A loss that arises under the head **“Capital gains”** cannot be used to reduce income from any other head (salaries, business, house‑property, etc.) in the same year.  \n- It can be set off **only against other capital‑gains income** in that year:  \n  * a short‑term capital‑gain loss may be set off against **any** capital‑gain (short‑ or long‑term);  \n  * a long‑term capital‑gain loss may be set off only against **long‑term** capital‑gain income.  \n- If the loss is not fully absorbed, the un‑utilised portion is **carried forward** for up to **eight** subsequent tax years. In each later year the same set‑off rules apply (short‑term loss → any capital gain; long‑term loss → long‑term capital gain).\n\n**Exact provisions in the Income‑tax Act, 2025**\n\n| What you can do | Governing section(s) |\n|-----------------|----------------------|\n| **Set‑off within the same year** – loss can be set off only against income under the same head (capital gains) | **Section 108(2)** (loss on a short‑term asset set off against any other capital asset; loss on a long‑term asset set off against another long‑term asset) |\n| **No cross‑head set‑off** – capital‑gains loss cannot be used against other heads of income | **Section 109(2)** (explicitly bars set‑off of a capital‑gains loss against any other head) |\n| **Carry‑forward of un‑absorbed loss** – up to eight years, with the same short‑term/long‑term restrictions | **Section 111(1)(a)(i) & (ii)** (short‑term loss → any capital gain; long‑term loss → long‑term capital gain) and **Section 111(2)** (maximum eight‑year carry‑forward) |\n\n**Bottom line**\n\nA capital‑gains loss may be set off only against other capital‑gains income in the same year (per S.108 & S.109) and, if any loss remains, it can be carried forward for up to eight years, where it can again be set off only against the appropriate type of capital‑gains (per S.111)."
+    },
+    {
+     "n": 20,
+     "grade": "right",
+     "why": "Admitted the circular is not in the text.",
+     "sections_found": [
+      "522",
+      "2",
+      "9",
+      "463",
+      "420",
+      "241",
+      "Health and Education Cess rate, tax year 2026-27"
+     ],
+     "answer": "I’m sorry, but the sections I found do not contain any reference to a CBDT circular, its annexure number, or guidance on JSON‑schema validation errors for the e‑filing portal for Tax Year 2026‑27.  \n\nIf you can phrase the question in broader terms (e.g., “What provisions govern e‑filing portal error handling under the Income‑tax Act, 2025?”) I can look for relevant sections."
+    }
+   ]
+  }
+ }
+}
