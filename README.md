@@ -37,7 +37,7 @@ no tuning, and grade the **written answer** against the Act. The answer key was 
 
 The search found every expected section for 12 of the 15 questions in the first set that have one. The worst answer said a
 deduction scheme from the 1961 Act still exists; the 2025 Act never mentions it. Grades are a first pass by Claude, which helped
-build the app. Questions and keys are in `eval_heldout.json`; every answer and the reason for its grade is in
+build the app; the project owner reviewed 5 of the 20 and agreed. Questions and keys are in `eval_heldout.json`; every answer and the reason for its grade is in
 `eval_heldout_results.json`.
 
 ## What went wrong, and what fixed it

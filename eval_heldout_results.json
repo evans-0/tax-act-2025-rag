@@ -9,7 +9,7 @@
     "wrong": 5,
     "partly": 7
    },
-   "grading": "First pass by Claude, which also helped build the app; owner's check pending. Right = core points, nothing false. Partly = a core point missing or a minor error. Wrong = wrong conclusion, wrong figure or invented fact.",
+   "grading": "First pass by Claude, which also helped build the app; the project owner reviewed 5 of the 20 grades (10, 11, 13, 14, 18) and agreed with all 5. Right = core points, nothing false. Partly = a core point missing or a minor error. Wrong = wrong conclusion, wrong figure or invented fact.",
    "answers": [
     {
      "n": 1,

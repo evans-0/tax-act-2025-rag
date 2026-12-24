@@ -112,6 +112,26 @@ for q in ("Is there interest on my delayed refund?", "late TDS return fee", "How
     assert not late, q
 assert rag.salary_answer("My salary is 1.5 lakh per month, how much tax?").startswith("**Tax on a salary of ₹18,00,000: ₹1,50,800**")
 assert rag.salary_answer("My salary is 18 lakh and rent is 2 lakh, how much tax?") is None
+# "month" only multiplies the salary when it belongs to the salary
+YEAR18 = "**Tax on a salary of ₹18,00,000: ₹1,50,800**"
+for q in ("My salary is 18 lakh per annum, how much tax per month?", "My salary is 18 lakh. How much tax should be cut every month?",
+          "salary 18 lakh a year, how much monthly tax?", "salary is 18 lakh, how much monthly tax?", "My salary is 18 lakh, how much monthly tax do I pay?"):
+    assert rag.salary_answer(q).startswith(YEAR18) and "₹12,567 a month" in rag.salary_answer(q), q
+for q in ("My monthly salary is 1.5 lakh, how much tax?", "salary 1,50,000 per month tax how much", "My salary is 150000 pm how much income tax",
+          "How much tax on 1.5 lakh salary per month?", "my salary is ₹1.5 lakh/month, how much tax", "salary is 150k a month how much tax",
+          "My salary is 1.5 lakh per month, how much tax per year?"):
+    assert rag.salary_answer(q).startswith(YEAR18) and "a month × 12" in rag.salary_answer(q), q
+# not a plain full-year gross salary earned in India: the shortcut must stay out
+for q in ("I earn a salary of 18 lakh, how much is my take home after tax?", "I joined in October with a salary of 18 lakh per year, how much tax will I pay?",
+          "I work in Dubai with a salary of 30 lakh, how much tax do I pay in India?", "I get 2 months salary as notice pay, 3 lakh, how much tax?",
+          "My salary went up by 5 lakh, how much more tax?", "my in hand salary is 90000 per month, how much tax was paid?",
+          "salary 18 lakh from October, how much tax?", "My salary is 1.5 lakh per month or 18 lakh a year, how much tax?",
+          "My monthly salary is 18 lakh per annum, how much tax?"):
+    assert rag.salary_answer(q) is None, q
+for q in ("What is the surcharge rate?", "What is the cess on income tax?", "How is surcharge calculated?"):
+    assert rag.rates_answer(q), q
+for q in ("Do farmers pay cess?", "Is there a surcharge if I pay my tax late?", "What surcharge applies if I pay late?"):
+    assert rag.rates_answer(q) is None, q
 
 # land sales: the questions asked don't depend on the helper model being careful
 FACTS = {"about_this_sale": True, "sale_price": 5e6, "purchase_price": 3.5e6, "land_type": "non_agricultural"}

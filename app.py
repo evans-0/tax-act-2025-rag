@@ -56,6 +56,8 @@ with st.sidebar:
     st.subheader("Limits")
     st.markdown("- Tax year 2026-27 only\n- No rules, circulars or court rulings\n"
                 "- Section numbers differ from the 1961 Act")
+    st.subheader("Privacy")
+    st.markdown("Questions are sent to Groq, an AI provider, to write the answer. Don't enter your name, PAN, Aadhaar or bank details.")
     st.link_button("View the code", REPO_URL, icon=":material/code:", width="stretch")
 
 st.title("Income Tax Act 2025 Assistant")
@@ -102,7 +104,7 @@ for msg in st.session_state.messages:
         if msg.get("sources"):
             show_sources(msg["sources"])
 
-question = st.chat_input("Ask about the Income-tax Act, 2025…") or st.session_state.pop("pending", None)
+question = st.chat_input("Ask about the Income-tax Act, 2025…", max_chars=600) or st.session_state.pop("pending", None)
 
 if not st.session_state.messages and not question:
     st.markdown("**Try one of these**")
@@ -110,7 +112,9 @@ if not st.session_state.messages and not question:
     for n, (icon, text) in enumerate(EXAMPLES):
         columns[n % 2].button(text, icon=icon, key=f"example{n}", on_click=ask, args=(text,), width="stretch")
 
-if question:
+if question:  # never send ID numbers to the AI provider
+    question = re.sub(r"\b[A-Za-z]{5}\d{4}[A-Za-z]\b", "[PAN removed]", question)
+    question = re.sub(r"\b[2-9]\d{3}[ -]\d{4}[ -]\d{4}\b", "[Aadhaar removed]", question)
     now = time.time()
     st.session_state.ask_times = [t for t in st.session_state.ask_times if now - t < 60]
     with st.chat_message("user", avatar=AVATARS["user"]):

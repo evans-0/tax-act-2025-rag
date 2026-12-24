@@ -425,7 +425,20 @@ def sale_answer(question: str, history: list[dict]) -> str | None:
 
 # Anything beyond a plain salary makes the sum different, so it goes to the normal path.
 NOT_PLAIN_RE = re.compile(r"\bold\b|80[a-z]|\bhra\b|rent|interest|business|freelanc|capital|share|bonus|deduct|gratuity|pension|"
-                          r"arrear|\btds\b|\bpf\b|\bnps\b|house|other income|non.?resident|\bnri\b|perquisite|ctc", re.IGNORECASE)
+                          r"arrear|\btds\b|\bpf\b|\bnps\b|house|other income|non.?resident|\bnri\b|perquisite|ctc|"
+                          # not a full year's gross salary, or not all of it
+                          r"take.?home|in.?hand|\bnet\b|after tax|\bjoin|\bleft\b|\bquit|resign|notice|\bhike|\braise|increment|increase|went up|"
+                          r"\d+\s*months?\b|\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|few|half) (?:months?|year)|\bsince\b|\bfrom (?:apr|may|jun|jul|aug|sep|oct|nov|dec|jan|feb|mar)|"
+                          # earned outside India
+                          r"abroad|overseas|foreign|outside india|dubai|\buae\b|gulf|qatar|saudi|kuwait|oman|bahrain|singapore|london|\buk\b|\busa\b|"
+                          r"america|canada|australia|german", re.IGNORECASE)
+_MONTH = r"(?:(?:per|a|an|every|each|/)\s*month|monthly|p\.?\s?m\b)"
+# "per month" has to belong to the salary: "18 lakh a year, how much tax per month?" is not 18 lakh a month.
+MONTHLY_PAY_RE = re.compile(r"\bmonthly\s+(?:gross\s+|basic\s+)?(?:salary|pay|income)|\bsalar(?:y|ied)\s+" + _MONTH +
+                            r"|\d\s*(?:crores?|cr|lakhs?|lacs?|l|thousand|k)?\s*(?:rupees|rs\.?|inr|/-)?\s*(?:salary\s+|gross\s+)?" + _MONTH + r"(?<!monthly)|\d\s*(?:crores?|cr|lakhs?|lacs?|l|thousand|k)?\s*monthly\b(?!\s*tax)",
+                            re.IGNORECASE)
+YEARLY_PAY_RE = re.compile(r"\b(?:annual|yearly)\s+(?:gross\s+|basic\s+)?(?:salary|pay|income)|\d\s*(?:crores?|cr|lakhs?|lacs?|l|thousand|k)?\s*(?:rupees|rs\.?|inr|/-)?\s*"
+                           r"(?:salary\s+|gross\s+)?(?:per annum|p\.?\s?a\b|(?:per|a|every|each|/)\s*year|yearly|annual)", re.IGNORECASE)
 
 
 def salary_answer(question: str) -> str | None:
@@ -437,14 +450,22 @@ def salary_answer(question: str) -> str | None:
     if len(found) != 1:
         return None
     pay = found.pop()
-    monthly = re.search(r"month|\bp\.?m\b", question, re.IGNORECASE)
-    return tax_calc.explain_salary(pay * 12 if monthly else pay, pay if monthly else None)
+    monthly, yearly = MONTHLY_PAY_RE.search(question), YEARLY_PAY_RE.search(question)
+    if monthly and yearly:
+        return None  # can't tell which one the amount is
+    text = tax_calc.explain_salary(pay * 12 if monthly else pay, pay if monthly else None)
+    if not monthly and re.search(r"month", question, re.IGNORECASE):  # they asked for the tax per month
+        final = tax_calc.salary_tax(pay)["final"]
+        text += f"\n\nSpread over 12 months, that is about **{tax_calc.rupees(final / 12)} a month**, taking the salary as {tax_calc.rupees(pay)} a year."
+    return text
 
 
 def rates_answer(question: str) -> str | None:
     """General surcharge/cess questions: a fixed table, which the model kept misreading."""
+    if not re.search(r"\brates?\b|per ?cent|%|\bslabs?\b|\bwhat\b|\bhow (?:much|is|are|does)\b|\bwhen\b|\bexplain\b|^\W*(?:surcharge|cess)", question, re.IGNORECASE):
+        return None  # "do farmers pay cess?" is not asking for the table
     if not re.search(r"surcharge|\bcess\b", question, re.IGNORECASE) or re.search(
-            r"\d|compan|\bfirm|co-?operative|\btds\b|trust|\bllp\b|deduct|\bwhy\b", question, re.IGNORECASE):
+            r"\d|compan|\bfirm|co-?operative|\btds\b|trust|\bllp\b|deduct|\bwhy\b|\blate\b|penalt|interest|farm|agricult|charit|\bnri\b", question, re.IGNORECASE):
         return None
     return tax_calc.SURCHARGE_AND_CESS
 
